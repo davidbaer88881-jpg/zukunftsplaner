@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Zukunftsplaner</title>
+<meta name="theme-color" content="#16110f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zukunft">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{
+  --bg:#16110f; --bg2:#1f1815; --card:#2a201c; --card2:#33282300; --line:#3d302a;
+  --text:#f6ece4; --muted:#b9a79b; --dim:#8a776b;
+  --accent:#f4a261; --accent2:#e76f8a; --gold:#f6c177;
+  --david:#7fb2ff; --feli:#f59ac0;
+  --r:18px; --safe-b:env(safe-area-inset-bottom); --safe-t:env(safe-area-inset-top);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;overscroll-behavior-y:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+img{display:block;max-width:100%}
+a{color:var(--accent)}
+.hidden{display:none!important}
+
+/* header */
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(var(--safe-t) + 10px) 16px 10px;background:linear-gradient(var(--bg) 70%,#16110fe6);backdrop-filter:blur(10px)}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:19px;flex:none;box-shadow:0 4px 14px #e76f8a40}
+header h1{font-size:20px;margin:0;flex:1;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;position:relative;background:var(--bg2)}
+.iconbtn:active{transform:scale(.94)}
+.dot{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--accent2);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid var(--bg)}
+
+main{padding:4px 16px calc(96px + var(--safe-b));max-width:760px;margin:0 auto}
+
+/* bottom nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;padding:8px 6px calc(8px + var(--safe-b));background:#1a1411f2;backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:var(--dim);position:relative;padding:4px 0}
+nav button .ic{font-size:22px;filter:grayscale(.7);opacity:.75;transition:.2s}
+nav button.on{color:var(--text)}
+nav button.on .ic{filter:none;opacity:1;transform:translateY(-1px)}
+nav .dot{top:-2px;right:calc(50% - 22px)}
+
+/* generic */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:8px}
+.grow{flex:1;min-width:0}
+.muted{color:var(--muted)} .dim{color:var(--dim);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1b120e;font-weight:700}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--bg2);color:var(--text);border:1px solid var(--line);font-weight:600}
+.btn.danger{background:#5a2626;color:#ffd6d6}
+.btn.small{padding:7px 12px;font-size:14px;border-radius:11px}
+.btn.block{width:100%}
+.fab{position:fixed;right:18px;bottom:calc(84px + var(--safe-b));z-index:19;width:56px;height:56px;border-radius:18px;font-size:28px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1b120e;box-shadow:0 8px 24px #0008}
+.fab:active{transform:scale(.94)}
+input[type=text],input[type=password],input[type=date],input[type=time],input[type=datetime-local],input[type=month],textarea,select{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:110px}
+label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;background:#ffffff10}
+.badge.David{color:var(--david);background:#7fb2ff1c}
+.badge.Feli{color:var(--feli);background:#f59ac01c}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty .big{font-size:44px;margin-bottom:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:20px;background:var(--bg2);border:1px solid var(--line);font-size:14px;white-space:nowrap}
+.chip.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1b120e;font-weight:700;border-color:transparent}
+.chip .n{opacity:.6;font-size:12px;margin-left:4px}
+.toast{position:fixed;left:50%;bottom:calc(100px + var(--safe-b));transform:translateX(-50%);background:#000d;color:#fff;padding:10px 16px;border-radius:14px;z-index:100;font-size:14px;max-width:90vw;text-align:center}
+
+/* modal */
+.modal-bg{position:fixed;inset:0;background:#000a;z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.modal{background:var(--bg2);border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:18px 18px calc(20px + var(--safe-b));animation:up .2s}
+@media (min-width:700px){.modal-bg{align-items:center}.modal{border-radius:24px;border-bottom:1px solid var(--line)}}
+.modal h2{margin:0 0 6px;font-size:19px}
+@keyframes up{from{transform:translateY(40px);opacity:.5}}
+@keyframes fade{from{opacity:0}}
+
+/* timer */
+.timer-hero{text-align:center;padding:26px 10px 10px}
+.timer-hero .names{font-size:30px;letter-spacing:4px}
+.timer-hero h2{margin:6px 0 2px;font-size:22px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.tbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 6px;text-align:center}
+.tbox b{display:block;font-size:32px;font-variant-numeric:tabular-nums;background:linear-gradient(135deg,var(--gold),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.15}
+.tbox span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.heart{display:inline-block;animation:beat 1.4s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.stat b{font-size:20px;display:block}
+
+/* notes */
+.note .text{white-space:normal;word-wrap:break-word;margin:8px 0}
+.note .text p{margin:0 0 6px}
+.note .text ul{margin:4px 0;padding-left:20px}
+.note .text h3,.note .text h4{margin:6px 0 4px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin:8px 0}
+.imgs img,.drawing img{width:100%;border-radius:12px;background:#0003;object-fit:cover}
+.imgs img{aspect-ratio:1}
+.imgs.one{grid-template-columns:1fr}.imgs.one img{aspect-ratio:auto;max-height:420px;object-fit:contain}
+.reacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.react{padding:4px 9px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);font-size:15px}
+.react.mine{border-color:var(--accent);background:#f4a26122}
+.react small{font-size:12px;color:var(--muted);margin-left:2px}
+.react.add{color:var(--muted)}
+.picker{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.picker button{font-size:22px;padding:4px 6px;border-radius:10px}
+.picker button:active{background:var(--bg2)}
+.comments{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.comment{font-size:14px;margin:4px 0;display:flex;gap:6px;align-items:baseline}
+.comment .cw{font-weight:700;flex:none}
+.comment .cw.David{color:var(--david)}.comment .cw.Feli{color:var(--feli)}
+.cinput{display:flex;gap:6px;margin-top:6px}
+.cinput input{padding:8px 11px;font-size:14px}
+.more{font-size:20px;color:var(--muted);width:32px;height:32px;display:grid;place-items:center;border-radius:10px}
+
+/* todos */
+.todo{padding:12px 14px}
+.check{width:26px;height:26px;border-radius:9px;border:2px solid var(--dim);flex:none;display:grid;place-items:center;font-size:15px;color:#1b120e;transition:.15s}
+.check.on{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent}
+.check.sm{width:21px;height:21px;border-radius:7px;font-size:12px}
+.todo .title{font-weight:600}
+.todo.done .title,.sub.done span{text-decoration:line-through;color:var(--dim)}
+.subs{margin:8px 0 0 34px}
+.sub{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:15px}
+.sub .x{margin-left:auto;color:var(--dim);font-size:14px;padding:2px 6px}
+.progress{height:4px;background:var(--bg2);border-radius:3px;overflow:hidden;margin:8px 0 0 34px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+/* gallery */
+.albums{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.album{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:var(--card);border:1px solid var(--line)}
+.album img{width:100%;height:100%;object-fit:cover}
+.album .ov{position:absolute;inset:auto 0 0 0;padding:30px 10px 10px;background:linear-gradient(transparent,#000c)}
+.album .ov b{display:block;font-size:15px;line-height:1.2}
+.album .ov span{font-size:12px;color:#ddd}
+.masonry{columns:2;column-gap:8px}
+@media(min-width:600px){.masonry{columns:3}}
+.masonry .ph{break-inside:avoid;margin-bottom:8px;border-radius:14px;overflow:hidden;background:var(--card);min-height:80px}
+.masonry .ph img{width:100%}
+.masonry .cap{font-size:12px;padding:5px 8px;color:var(--muted)}
+.lightbox{position:fixed;inset:0;background:#000;z-index:60;display:flex;flex-direction:column}
+.lightbox .top{display:flex;align-items:center;gap:8px;padding:calc(var(--safe-t) + 8px) 12px 8px}
+.lightbox .stage{flex:1;display:grid;place-items:center;overflow:hidden;position:relative;touch-action:pan-y}
+.lightbox .stage img{max-width:100%;max-height:100%;object-fit:contain}
+.lightbox .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:22px;background:#fff2;font-size:24px;color:#fff}
+.lightbox .bottom{padding:10px 16px calc(14px + var(--safe-b));text-align:center}
+.spinner{width:28px;height:28px;border:3px solid #fff3;border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:20px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* calendar */
+.calbar{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.calbar .t{flex:1;text-align:center;font-weight:700}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cal-head{display:grid;grid-template-columns:36px repeat(7,1fr);border-bottom:1px solid var(--line)}
+.cal-head div{text-align:center;padding:7px 0 6px;font-size:11px;color:var(--muted)}
+.cal-head div b{display:block;font-size:16px;color:var(--text)}
+.cal-head .today b{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1b120e;border-radius:10px;width:28px;margin:1px auto 0;line-height:28px}
+.alldays{display:grid;grid-template-columns:36px repeat(7,1fr);grid-auto-rows:22px;gap:2px 0;padding:3px 0;border-bottom:1px solid var(--line);min-height:8px}
+.bar{font-size:11px;font-weight:600;border-radius:6px;padding:2px 5px;margin:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1b120e}
+.cal-body{position:relative;display:grid;grid-template-columns:36px repeat(7,1fr);max-height:62vh;overflow-y:auto}
+.hours div{height:46px;font-size:10px;color:var(--dim);text-align:right;padding-right:4px;transform:translateY(-6px)}
+.daycol{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 45px,var(--line) 45px,var(--line) 46px)}
+.daycol.today{background-color:#f4a2610a}
+.ev{position:absolute;left:1px;right:1px;border-radius:7px;padding:2px 4px;font-size:10.5px;line-height:1.2;overflow:hidden;color:#1b120e;font-weight:600;border-left:3px solid #0003}
+.ev small{display:block;font-weight:500;opacity:.8}
+.ev.imp,.bar.imp{box-shadow:0 0 0 2px var(--gold),0 0 12px #f6c17788}
+.nowline{position:absolute;left:0;right:0;height:2px;background:var(--accent2);z-index:3}
+.nowline:before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:4px;background:var(--accent2)}
+.upc{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.upc:last-child{border:0}
+.upc .d{width:46px;text-align:center;flex:none}
+.upc .d b{display:block;font-size:19px}
+.upc .d span{font-size:11px;color:var(--muted);text-transform:uppercase}
+.cdot{width:10px;height:10px;border-radius:5px;flex:none}
+.colors{display:flex;gap:9px;flex-wrap:wrap}
+.colors button{width:34px;height:34px;border-radius:17px;border:3px solid transparent}
+.colors button.on{border-color:#fff}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;padding:8px;border-radius:9px;font-size:14px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--text);font-weight:600}
+.toggle{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+.sw{width:48px;height:28px;border-radius:14px;background:var(--line);position:relative;transition:.2s;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#fff;transition:.2s}
+.sw.on{background:var(--accent)}.sw.on:after{left:23px}
+
+/* bell */
+.act{display:flex;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);align-items:flex-start}
+.act.unread{background:#f4a26112;border-radius:12px;padding-left:8px}
+.act .em{font-size:20px}
+
+/* login */
+.login{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:30px 24px;max-width:420px;margin:0 auto;text-align:center}
+.login .logo{width:76px;height:76px;font-size:38px;border-radius:24px;margin:0 auto 14px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.who button{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 8px;font-size:17px;font-weight:700}
+.who button span{display:block;font-size:42px}
+.who button.on{border-color:var(--accent);background:#f4a2611a}
+
+/* draw */
+canvas.draw{width:100%;aspect-ratio:4/3;background:#fff;border-radius:14px;touch-action:none}
+.pal{display:flex;gap:7px;margin:8px 0;align-items:center;flex-wrap:wrap}
+.pal button{width:28px;height:28px;border-radius:14px;border:2px solid #0000}
+.pal button.on{border-color:var(--accent)}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.thumbs .t{position:relative}
+.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:10px}
+.thumbs .t button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:11px;background:#000c;color:#fff;font-size:12px}
+.menu{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.pbar{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;margin:10px 0}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+
+/* ======================= Konfiguration ======================= */
+const SB_URL = 'https://jrbfbvlwngvjzddfuesu.supabase.co';
+const SB_KEY = 'sb_publishable_Oh8bUHeWTKHi1qyqZF9YiQ_WHXwReEa';
+const VAPID_PUBLIC = 'BN1E3ElUQlBniE7qAEK_34AekOF1cyjyCfLuCcXiovxpkNM6O-K30tRa8qAtZStf-yPiv170DC-0QvD1209qFyw';
+const BUCKET = 'zp-media';
+const ACCOUNTS = { David: 'david.zukunftsplaner@example.com', Feli: 'feli.zukunftsplaner@example.com' };
+const EMO = { David: '🐻', Feli: '🐋' };
+const REACTIONS = ['❤️','😍','😂','👍','🔥','🥰','👏','💪'];
+const COLORS = { red:'#ff8a8a', blue:'#8ab8ff', green:'#8fd9a0', yellow:'#ffd97a', purple:'#c4a2ff', orange:'#ffb26b', pink:'#ff9ccf', turquoise:'#6fe0d6' };
+const COLOR_NAMES = { red:'Rot', blue:'Blau', green:'Grün', yellow:'Gelb', purple:'Lila', orange:'Orange', pink:'Pink', turquoise:'Türkis' };
+const RECUR = { '':'Einmalig', daily:'Täglich', weekly:'Wöchentlich', biweekly:'Alle 2 Wochen', monthly:'Monatlich' };
+const TABS = [
+  { id:'timer', ic:'⏳', label:'Timer', title:'Unsere Zeit zusammen', section:null },
+  { id:'planen', ic:'🌱', label:'Planen', title:'Zukunft & Planen', section:'planner' },
+  { id:'todo', ic:'✅', label:'To-Do', title:'To-Do-Liste', section:'todo' },
+  { id:'galerie', ic:'📸', label:'Galerie', title:'Erinnerungsgalerie', section:'gallery' },
+  { id:'kalender', ic:'📅', label:'Kalender', title:'Kalender', section:'calendar' },
+];
+const SECTION_LABEL = { planner:'Planen', todo:'To-Do', gallery:'Galerie', calendar:'Kalender' };
+
+const sb = createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'zukunftsplaner-auth' } });
+
+/* ======================= State ======================= */
+const S = {
+  me: null, tab: (location.hash.slice(1) || 'timer'),
+  cats: [], notes: [], reactions: [], comments: [], todos: [], subtasks: [],
+  albums: [], photos: [], events: [], acts: [], seen: {}, settings: {},
+  curCat: localStorage.getItem('zp-cat') || null, curAlbum: null,
+  weekStart: mondayOf(todayStr()), openPicker: null, openSubAdd: null, loaded: false,
+};
+if (!TABS.find(t => t.id === S.tab)) S.tab = 'timer';
+
+/* ======================= Helpers ======================= */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+function pad(n) { return String(n).padStart(2, '0'); }
+function dstr(d) { return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function dparse(s) { return new Date(s + 'T12:00:00'); }
+function todayStr() { return dstr(new Date()); }
+function addDays(s, n) { const d = dparse(s); d.setDate(d.getDate() + n); return dstr(d); }
+function dayDiff(a, b) { return Math.round((dparse(b) - dparse(a)) / 864e5); }
+function mondayOf(s) { const d = dparse(s); const wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() - wd); return dstr(d); }
+const WD = ['Mo','Di','Mi','Do','Fr','Sa','So'];
+const MON = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+const MONL = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+function fmtDate(s) { const d = dparse(s); return `${WD[(d.getDay()+6)%7]}, ${d.getDate()}. ${MON[d.getMonth()]}`; }
+function ago(ts) {
+  const s = (Date.now() - new Date(ts)) / 1000;
+  if (s < 60) return 'gerade eben'; if (s < 3600) return `vor ${Math.floor(s/60)} Min.`;
+  if (s < 86400) return `vor ${Math.floor(s/3600)} Std.`; if (s < 86400*7) return `vor ${Math.floor(s/86400)} T.`;
+  const d = new Date(ts); return `${d.getDate()}.${d.getMonth()+1}.${String(d.getFullYear()).slice(2)}`;
+}
+function toMin(t) { if (!t) return 0; const [h, m] = t.split(':').map(Number); return h*60 + (m||0); }
+const bySort = (a, b) => (a.sort_order ?? 1e9) - (b.sort_order ?? 1e9) || String(a.created_at).localeCompare(String(b.created_at));
+function badge(a) { return a ? `<span class="badge ${esc(a)}">${EMO[a] || '💛'} ${esc(a)}</span>` : ''; }
+function toast(msg, ms = 2400) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), ms); }
+function uid() { return crypto.randomUUID(); }
+function colorOf(c) { return COLORS[(c||'').toLowerCase()] || COLORS.blue; }
+
+function md(src) {
+  let s = esc(src || '');
+  const keep = []; s = s.replace(/\\([\\`*_{}\[\]()#+\-.!>~|])/g, (_, c) => { keep.push(c); return `\u0000${keep.length-1}\u0000`; });
+  s = s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*(?!\s)(.+?)\*/g, '$1<i>$2</i>').replace(/~~(.+?)~~/g, '<s>$1</s>')
+       .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+  const out = []; let list = null;
+  for (const line of s.split(/\n/)) {
+    const li = line.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)$/);
+    if (li) { if (!list) { list = []; } list.push(`<li>${li[1]}</li>`); continue; }
+    if (list) { out.push(`<ul>${list.join('')}</ul>`); list = null; }
+    const h = line.match(/^(#{1,3})\s+(.*)$/);
+    if (h) out.push(`<h${h[1].length+2}>${h[2]}</h${h[1].length+2}>`);
+    else if (line.trim() === '') out.push('<p></p>');
+    else out.push(`<p>${line}</p>`);
+  }
+  if (list) out.push(`<ul>${list.join('')}</ul>`);
+  return out.join('').replace(/\u0000(\d+)\u0000/g, (_, i) => esc(keep[+i]));
+}
+
+/* ======================= Bilder (privater Speicher) ======================= */
+const urlCache = new Map(); // ref -> {url, exp}
+function refKey(r) { return r; }
+async function hydrateImages(root = document) {
+  const imgs = [...root.querySelectorAll('img[data-ref]:not([data-done])')];
+  const need = new Set();
+  for (const im of imgs) {
+    const ref = im.dataset.ref;
+    if (!ref.startsWith('sb:')) { im.src = ref; im.dataset.done = 1; continue; }
+    const c = urlCache.get(ref);
+    if (c && c.exp > Date.now()) { im.src = c.url; im.dataset.done = 1; } else need.add(ref.slice(3));
+  }
+  if (!need.size) return;
+  const paths = [...need];
+  for (let i = 0; i < paths.length; i += 100) {
+    const { data } = await sb.storage.from(BUCKET).createSignedUrls(paths.slice(i, i+100), 60*60*12);
+    for (const r of data || []) if (r.signedUrl) urlCache.set('sb:' + r.path, { url: r.signedUrl, exp: Date.now() + 1000*60*60*11 });
+  }
+  for (const im of imgs) { const c = urlCache.get(im.dataset.ref); if (c) { im.src = c.url; im.dataset.done = 1; } }
+}
+async function compressImage(file, max = 2000, q = 0.86) {
+  try {
+    const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const sc = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width*sc); c.height = Math.round(bmp.height*sc);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', q));
+    return { blob, w: c.width, h: c.height };
+  } catch { return { blob: file, w: null, h: null }; }
+}
+async function upload(path, blob, contentType) {
+  const { error } = await sb.storage.from(BUCKET).upload(path, blob, { upsert: true, contentType: contentType || blob.type || 'image/jpeg', cacheControl: '31536000' });
+  if (error) throw error;
+  return 'sb:' + path;
+}
+
+/* ======================= Daten laden & Sync ======================= */
+const TABLE_KEY = { zp_categories:'cats', zp_notes:'notes', zp_reactions:'reactions', zp_comments:'comments', zp_todos:'todos', zp_subtasks:'subtasks', zp_albums:'albums', zp_photos:'photos', zp_events:'events', zp_activities:'acts' };
+async function loadTable(t) {
+  let q = sb.from(t).select('*');
+  if (t === 'zp_activities') q = q.order('created_at', { ascending: false }).limit(300);
+  const { data, error } = await q;
+  if (error) { console.error(t, error); return; }
+  S[TABLE_KEY[t]] = data || [];
+}
+async function loadSettings() {
+  const { data } = await sb.from('zp_settings').select('*');
+  S.settings = Object.fromEntries((data || []).map(r => [r.key, r.value]));
+}
+async function loadSeen() {
+  const { data } = await sb.from('zp_seen').select('*').eq('author', S.me);
+  S.seen = Object.fromEntries((data || []).map(r => [r.section, r.seen_at]));
+  const missing = ['planner','todo','gallery','calendar'].filter(s => !S.seen[s]);
+  if (missing.length) {
+    const now = new Date().toISOString();
+    await sb.from('zp_seen').upsert(missing.map(section => ({ author: S.me, section, seen_at: now })));
+    missing.forEach(s => S.seen[s] = now);
+  }
+}
+async function loadAll() {
+  await Promise.all([...Object.keys(TABLE_KEY).map(loadTable), loadSettings(), loadSeen()]);
+  S.loaded = true;
+}
+const pending = new Set(); let syncTimer = null;
+function scheduleReload(t) {
+  pending.add(t); clearTimeout(syncTimer);
+  syncTimer = setTimeout(async () => {
+    const ts = [...pending]; pending.clear();
+    await Promise.all(ts.map(t => t === 'zp_settings' ? loadSettings() : loadTable(t)));
+    const cur = TABS.find(t => t.id === S.tab)?.section; if (cur && ts.includes('zp_activities') && !document.hidden) await markSeen(cur);
+    softRender();
+  }, 250);
+}
+function startRealtime() {
+  const ch = sb.channel('zp-sync');
+  for (const t of [...Object.keys(TABLE_KEY), 'zp_settings']) ch.on('postgres_changes', { event: '*', schema: 'public', table: t }, () => scheduleReload(t));
+  ch.subscribe();
+  // Sicherheitsnetz: regelmäßig + beim Zurückkehren in die App neu laden
+  setInterval(() => { if (!document.hidden) refreshAll(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshAll(); });
+}
+async function refreshAll() { await Promise.all([...Object.keys(TABLE_KEY).map(loadTable), loadSettings()]); softRender(); }
+
+async function activity(section, message, ref_id = null) {
+  const a = { message: `${S.me} ${message}`, section, ref_id };
+  const { data } = await sb.from('zp_activities').insert(a).select().single();
+  if (data) S.acts.unshift(data);
+}
+async function markSeen(section) {
+  if (!section) return;
+  const now = new Date().toISOString();
+  S.seen[section] = now;
+  await sb.from('zp_seen').upsert({ author: S.me, section, seen_at: now });
+}
+function unread(section) {
+  return S.acts.filter(a => a.author !== S.me && (!section || a.section === section) && a.created_at > (S.seen[a.section] || '')).length;
+}
+
+/* ======================= Render ======================= */
+function render() {
+  if (!S.me) return renderLogin();
+  const tab = TABS.find(t => t.id === S.tab);
+  const totalUnread = unread();
+  $('#app').innerHTML = `
+    <header>
+      <div class="logo">💛</div>
+      <h1>${esc(tab.title)}</h1>
+      <button class="iconbtn" data-a="bell">🔔${totalUnread ? `<span class="dot">${totalUnread > 99 ? '99+' : totalUnread}</span>` : ''}</button>
+      <button class="iconbtn" data-a="settings">⚙️</button>
+    </header>
+    <main id="main"></main>
+    <nav>${TABS.map(t => {
+      const u = t.section ? unread(t.section) : 0;
+      return `<button data-a="tab" data-id="${t.id}" class="${t.id === S.tab ? 'on' : ''}"><span class="ic">${t.ic}</span>${t.label}${u ? `<span class="dot">${u}</span>` : ''}</button>`;
+    }).join('')}</nav>`;
+  renderMain();
+}
+let deferred = false;
+function softRender() {
+  // nicht neu zeichnen, während jemand in der Seite tippt
+  const ae = document.activeElement;
+  if (ae && $('#main')?.contains(ae) && /INPUT|TEXTAREA/.test(ae.tagName) && ae.value) { deferred = true; return; }
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+  if ($('#lightbox')) renderLightbox();
+}
+document.addEventListener('focusout', () => setTimeout(() => { if (deferred) { deferred = false; softRender(); } }, 300));
+
+function renderMain() {
+  const m = $('#main'); if (!m) return;
+  if (!S.loaded) { m.innerHTML = '<div class="spinner"></div>'; return; }
+  ({ timer: viewTimer, planen: viewPlanner, todo: viewTodo, galerie: viewGallery, kalender: viewCalendar })[S.tab](m);
+  hydrateImages(m);
+}
+
+/* ---------- Login ---------- */
+let loginWho = null;
+function renderLogin() {
+  $('#app').innerHTML = `
+  <div class="login">
+    <div class="logo">💛</div>
+    <h2 style="margin:0">Zukunftsplaner</h2>
+    <div class="muted">für David 🐻 & Feli 🐋</div>
+    <div class="who">
+      ${['David','Feli'].map(n => `<button data-a="who" data-n="${n}" class="${loginWho === n ? 'on' : ''}"><span>${EMO[n]}</span>${n}</button>`).join('')}
+    </div>
+    <form id="loginForm" class="${loginWho ? '' : 'hidden'}">
+      <input type="password" id="pw" placeholder="Passwort" autocomplete="current-password" style="text-align:center">
+      <button class="btn block" style="margin-top:12px">Anmelden</button>
+      <div class="dim" style="margin-top:12px">Du bleibst auf diesem Gerät angemeldet.</div>
+    </form>
+  </div>`;
+  $('#loginForm').onsubmit = async e => {
+    e.preventDefault();
+    const { error } = await sb.auth.signInWithPassword({ email: ACCOUNTS[loginWho], password: $('#pw').value });
+    if (error) return toast('Passwort stimmt nicht 🙈');
+    await boot();
+  };
+  if (loginWho) setTimeout(() => $('#pw')?.focus(), 50);
+}
+
+/* ---------- Timer ---------- */
+let timerInt = null;
+function relDiff(from, to) {
+  let y = to.getFullYear() - from.getFullYear(), mo = to.getMonth() - from.getMonth(), d = to.getDate() - from.getDate();
+  let h = to.getHours() - from.getHours(), mi = to.getMinutes() - from.getMinutes(), s = to.getSeconds() - from.getSeconds();
+  if (s < 0) { s += 60; mi--; } if (mi < 0) { mi += 60; h--; } if (h < 0) { h += 24; d--; }
+  if (d < 0) { d += new Date(to.getFullYear(), to.getMonth(), 0).getDate(); mo--; } if (mo < 0) { mo += 12; y--; }
+  return { y, mo, d, h, mi, s };
+}
+function viewTimer(m) {
+  clearInterval(timerInt);
+  const start = S.settings.start;
+  if (!start) {
+    m.innerHTML = `<div class="timer-hero"><div class="names">🐻 <span class="heart">💛</span> 🐋</div><h2>Seit wann seid ihr zusammen?</h2>
+      <div class="muted">Einmal eintragen, dann zählt der Timer live.</div></div>
+      <div class="card"><label class="f">Datum & Uhrzeit</label><input type="datetime-local" id="startIn">
+      <button class="btn block" style="margin-top:12px" data-a="saveStart">Speichern</button></div>`;
+    return;
+  }
+  const sd = new Date(start);
+  const tick = () => {
+    const now = new Date(); const r = relDiff(sd, now);
+    const vals = [[r.y,'Jahre'],[r.mo,'Monate'],[r.d,'Tage'],[r.h,'Stunden'],[r.mi,'Minuten'],[r.s,'Sekunden']];
+    const g = $('#tgrid'); if (!g) return clearInterval(timerInt);
+    g.innerHTML = vals.map(([v, l]) => `<div class="tbox"><b>${v}</b><span>${l}</span></div>`).join('');
+    const days = Math.floor((now - sd) / 864e5);
+    // nächster Monatstag
+    let nx = new Date(sd); nx.setFullYear(now.getFullYear(), now.getMonth()); if (nx <= now) nx.setMonth(nx.getMonth() + 1);
+    const months = (nx.getFullYear() - sd.getFullYear()) * 12 + nx.getMonth() - sd.getMonth();
+    const inDays = Math.ceil((nx - now) / 864e5);
+    $('#tstats').innerHTML = `
+      <div class="stat"><span class="dim">Tage insgesamt</span><b>${days.toLocaleString('de-DE')}</b></div>
+      <div class="stat"><span class="dim">Stunden insgesamt</span><b>${Math.floor((now - sd)/36e5).toLocaleString('de-DE')}</b></div>
+      <div class="stat" style="grid-column:span 2"><span class="dim">${months % 12 === 0 ? `${months/12}. Jahrestag` : `${months}-Monate-Tag`} 🥳</span>
+      <b>${inDays <= 1 ? (inDays === 1 ? 'morgen!' : 'heute! 🎉') : `in ${inDays} Tagen`} · ${nx.getDate()}. ${MONL[nx.getMonth()]}</b></div>`;
+  };
+  m.innerHTML = `<div class="timer-hero"><div class="names">🐻 <span class="heart">💛</span> 🐋</div><h2>David & Feli</h2>
+    <div class="muted">zusammen seit ${sd.getDate()}. ${MONL[sd.getMonth()]} ${sd.getFullYear()}</div></div>
+    <div class="tgrid" id="tgrid"></div><div class="stats" id="tstats"></div>`;
+  tick(); timerInt = setInterval(tick, 1000);
+}
+
+/* ---------- Planer ---------- */
+function viewPlanner(m) {
+  const cats = [...S.cats].sort(bySort);
+  if (!S.curCat || !cats.find(c => c.name === S.curCat)) S.curCat = cats[0]?.name || null;
+  const notes = S.notes.filter(n => n.category === S.curCat).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+  m.innerHTML = `
+    <div class="chips">${cats.map(c => `<button class="chip ${c.name === S.curCat ? 'on' : ''}" data-a="cat" data-n="${esc(c.name)}">${esc(c.name)}<span class="n">${S.notes.filter(n => n.category === c.name).length || ''}</span></button>`).join('')}
+      <button class="chip" data-a="addCat">＋ Kategorie</button></div>
+    ${S.curCat ? `<div class="row" style="margin-bottom:10px"><div class="grow dim">${notes.length} ${notes.length === 1 ? 'Eintrag' : 'Einträge'}</div><button class="btn ghost small" data-a="catMenu">⋯ Kategorie</button></div>` : ''}
+    ${notes.length ? notes.map(noteCard).join('') : `<div class="empty"><div class="big">🌱</div>Noch nichts geplant.<br>Tippe auf ＋ für den ersten Traum.</div>`}
+    <button class="fab" data-a="newNote">＋</button>`;
+}
+function noteImages(n) {
+  let imgs = n.images; if (typeof imgs === 'string') { try { imgs = JSON.parse(imgs); } catch { imgs = []; } }
+  return Array.isArray(imgs) ? imgs : [];
+}
+function noteCard(n) {
+  const reacts = S.reactions.filter(r => r.note_id === n.id);
+  const comments = S.comments.filter(c => c.note_id === n.id).sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+  const imgs = noteImages(n);
+  const grouped = REACTIONS.map(e => ({ e, who: reacts.filter(r => r.emoji === e).map(r => r.author) })).filter(g => g.who.length);
+  return `<div class="card note" id="n-${n.id}">
+    <div class="row">${badge(n.author)}<span class="dim grow">${ago(n.created_at)}</span><button class="more" data-a="noteMenu" data-id="${n.id}">⋯</button></div>
+    ${n.text ? `<div class="text">${md(n.text)}</div>` : ''}
+    ${imgs.length ? `<div class="imgs ${imgs.length === 1 ? 'one' : ''}">${imgs.map((r, i) => `<img data-ref="${esc(r)}" data-a="viewImg" data-note="${n.id}" data-i="${i}" loading="lazy" alt="">`).join('')}</div>` : ''}
+    ${n.drawing ? `<div class="drawing"><img data-ref="${esc(n.drawing)}" alt="Zeichnung" style="background:#fff"></div>` : ''}
+    <div class="reacts">
+      ${grouped.map(g => `<button class="react ${g.who.includes(S.me) ? 'mine' : ''}" data-a="react" data-id="${n.id}" data-e="${g.e}" title="${g.who.join(', ')}">${g.e}<small>${g.who.map(w => EMO[w] || '').join('')}</small></button>`).join('')}
+      <button class="react add" data-a="picker" data-id="${n.id}">☺︎＋</button>
+    </div>
+    ${S.openPicker === n.id ? `<div class="picker">${REACTIONS.map(e => `<button data-a="react" data-id="${n.id}" data-e="${e}">${e}</button>`).join('')}</div>` : ''}
+    <div class="comments ${comments.length ? '' : 'hidden'}">${comments.map(c => `<div class="comment"><span class="cw ${esc(c.author)}">${EMO[c.author] || ''} ${esc(c.author)}</span><span class="grow">${esc(c.text)}</span>${c.author === S.me ? `<button class="dim" data-a="delComment" data-id="${c.id}">✕</button>` : ''}</div>`).join('')}</div>
+    <form class="cinput" data-f="comment" data-id="${n.id}"><input type="text" placeholder="Kommentar…" maxlength="300"><button class="btn small">↑</button></form>
+  </div>`;
+}
+
+/* ---------- To-Do ---------- */
+function viewTodo(m) {
+  const todos = [...S.todos].sort((a, b) => (a.done - b.done) || bySort(a, b));
+  m.innerHTML = `
+    <form class="card row" data-f="todo" style="padding:8px 8px 8px 14px"><input type="text" placeholder="Neuer Punkt…" style="border:0;background:none;padding:6px 0" maxlength="200"><button class="btn small">＋</button></form>
+    ${todos.length ? todos.map(t => {
+      const subs = S.subtasks.filter(s => s.todo_id === t.id).sort(bySort);
+      const done = subs.filter(s => s.done).length;
+      return `<div class="card todo ${t.done ? 'done' : ''}">
+        <div class="row"><button class="check ${t.done ? 'on' : ''}" data-a="toggleTodo" data-id="${t.id}">${t.done ? '✓' : ''}</button>
+          <div class="grow"><div class="title">${esc(t.title)}</div><div class="row" style="gap:6px;margin-top:3px">${badge(t.author)}${subs.length ? `<span class="dim">${done}/${subs.length}</span>` : ''}</div></div>
+          <button class="more" data-a="todoMenu" data-id="${t.id}">⋯</button></div>
+        ${subs.length ? `<div class="progress"><i style="width:${Math.round(done/subs.length*100)}%"></i></div>` : ''}
+        <div class="subs">
+          ${subs.map(s => `<div class="sub ${s.done ? 'done' : ''}"><button class="check sm ${s.done ? 'on' : ''}" data-a="toggleSub" data-id="${s.id}">${s.done ? '✓' : ''}</button><span>${esc(s.text)}</span><button class="x" data-a="delSub" data-id="${s.id}">✕</button></div>`).join('')}
+          ${S.openSubAdd === t.id
+            ? `<form class="cinput" data-f="sub" data-id="${t.id}"><input type="text" placeholder="Unteraufgabe…" maxlength="200"><button class="btn small">＋</button></form>`
+            : `<button class="dim" data-a="openSub" data-id="${t.id}" style="padding:6px 0">＋ Unteraufgabe</button>`}
+        </div></div>`;
+    }).join('') : `<div class="empty"><div class="big">✅</div>Alles erledigt – oder noch nichts geplant.</div>`}`;
+}
+
+/* ---------- Galerie ---------- */
+function albumPhotos(id) { return S.photos.filter(p => p.album_id === id).sort(bySort); }
+function photoRef(p) { return p.path ? 'sb:' + p.path : p.url; }
+function viewGallery(m) {
+  if (S.curAlbum) {
+    const a = S.albums.find(x => x.id === S.curAlbum);
+    if (!a) { S.curAlbum = null; return viewGallery(m); }
+    const ps = albumPhotos(a.id);
+    m.innerHTML = `
+      <div class="row" style="margin-bottom:12px"><button class="btn ghost small" data-a="backAlbums">‹ Alben</button><div class="grow"></div><button class="btn ghost small" data-a="albumMenu">⋯</button></div>
+      <h2 style="margin:0 0 2px">${esc(a.title)}</h2><div class="row" style="margin-bottom:14px">${badge(a.author)}<span class="dim">${ps.length} Fotos</span></div>
+      ${ps.length ? `<div class="masonry">${ps.map((p, i) => `<div class="ph" data-a="openPhoto" data-i="${i}"><img data-ref="${esc(photoRef(p))}" loading="lazy" alt="">${p.caption ? `<div class="cap">${esc(p.caption)}</div>` : ''}</div>`).join('')}</div>`
+        : `<div class="empty"><div class="big">📷</div>Noch keine Fotos in diesem Album.</div>`}
+      <button class="fab" data-a="addPhotos">＋</button>`;
+    return;
+  }
+  const albums = [...S.albums].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+  m.innerHTML = albums.length ? `<div class="albums">${albums.map(a => {
+      const ps = albumPhotos(a.id); const cover = ps.find(p => p.id === a.cover_photo) || ps[0];
+      return `<button class="album" data-a="openAlbum" data-id="${a.id}">${cover ? `<img data-ref="${esc(photoRef(cover))}" loading="lazy" alt="">` : '<div style="height:100%;display:grid;place-items:center;font-size:40px">📷</div>'}
+        <div class="ov"><b>${esc(a.title)}</b><span>${ps.length} Fotos · ${EMO[a.author] || ''}</span></div></button>`;
+    }).join('')}</div>` : `<div class="empty"><div class="big">📸</div>Noch keine Alben.</div>`;
+  m.innerHTML += `<button class="fab" data-a="newAlbum">＋</button>`;
+}
+let lbIndex = 0, lbList = [], lbMode = 'album';
+function openLightbox(list, i, mode = 'album') { lbList = list; lbIndex = i; lbMode = mode; renderLightbox(); }
+function renderLightbox() {
+  let el = $('#lightbox');
+  if (!el) { el = document.createElement('div'); el.id = 'lightbox'; el.className = 'lightbox'; document.body.appendChild(el); }
+  if (lbMode === 'album') { lbList = albumPhotos(S.curAlbum).map(p => ({ ref: photoRef(p), p })); if (!lbList.length) return el.remove(); }
+  lbIndex = Math.max(0, Math.min(lbIndex, lbList.length - 1));
+  const it = lbList[lbIndex], p = it.p;
+  el.innerHTML = `
+    <div class="top"><button class="iconbtn" data-a="lbClose">✕</button><div class="grow" style="text-align:center;color:#ccc">${lbIndex + 1} / ${lbList.length}</div>
+      ${p ? `<button class="iconbtn" data-a="photoMenu">⋯</button>` : '<div style="width:40px"></div>'}</div>
+    <div class="stage" id="lbStage"><img data-ref="${esc(it.ref)}" alt="">
+      ${lbIndex > 0 ? `<button class="nav" style="left:8px" data-a="lbPrev">‹</button>` : ''}
+      ${lbIndex < lbList.length - 1 ? `<button class="nav" style="right:8px" data-a="lbNext">›</button>` : ''}</div>
+    <div class="bottom">${p ? `${p.caption ? `<div style="margin-bottom:6px">${esc(p.caption)}</div>` : ''}${badge(p.author)}` : ''}</div>`;
+  hydrateImages(el);
+  let sx = null;
+  const st = $('#lbStage');
+  st.ontouchstart = e => sx = e.touches[0].clientX;
+  st.ontouchend = e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (dx < -50 && lbIndex < lbList.length - 1) { lbIndex++; renderLightbox(); } else if (dx > 50 && lbIndex > 0) { lbIndex--; renderLightbox(); } };
+}
+document.addEventListener('keydown', e => {
+  if (!$('#lightbox')) return;
+  if (e.key === 'ArrowRight' && lbIndex < lbList.length - 1) { lbIndex++; renderLightbox(); }
+  if (e.key === 'ArrowLeft' && lbIndex > 0) { lbIndex--; renderLightbox(); }
+  if (e.key === 'Escape') $('#lightbox').remove();
+});
+
+/* ---------- Kalender ---------- */
+function occurrences(ev, from, to) {
+  // liefert [{start,end}] (Datum-Strings) die das Intervall [from,to] berühren
+  const len = ev.end_date && ev.end_date > ev.date ? dayDiff(ev.date, ev.end_date) : 0;
+  const r = ev.recurrence || '';
+  const out = [];
+  const stopAt = ev.recurrence_end_date && ev.recurrence_end_date < to ? ev.recurrence_end_date : to;
+  const base = dparse(ev.date);
+  const step = { daily: 1, weekly: 7, biweekly: 14 }[r];
+  for (let n = 0; n < 3000; n++) {
+    let cur;
+    if (n === 0) cur = ev.date;
+    else if (step) cur = addDays(ev.date, n * step);
+    else if (r === 'monthly') { const d = new Date(base.getFullYear(), base.getMonth() + n, base.getDate(), 12); if (d.getDate() !== base.getDate()) continue; cur = dstr(d); }
+    else break;
+    if (cur > stopAt) break;
+    const end = addDays(cur, len);
+    if (end >= from) out.push({ start: cur, end, ev });
+  }
+  return out;
+}
+function allOcc(from, to) { return S.events.flatMap(ev => occurrences(ev, from, to)); }
+const HOUR = 46, H0 = 6, H1 = 22;
+function viewCalendar(m) {
+  const ws = S.weekStart, we = addDays(ws, 6), today = todayStr();
+  const days = [...Array(7)].map((_, i) => addDays(ws, i));
+  const occ = allOcc(ws, we);
+  const bars = occ.filter(o => o.ev.all_day || o.end > o.start).sort((a, b) => a.start.localeCompare(b.start) || dayDiff(b.start, b.end) - dayDiff(a.start, a.end));
+  const timed = occ.filter(o => !o.ev.all_day && o.end === o.start);
+  // Balken stapeln
+  const rows = [];
+  const barHtml = bars.map(o => {
+    const s = Math.max(0, dayDiff(ws, o.start)), e = Math.min(6, dayDiff(ws, o.end));
+    let r = rows.findIndex(row => row.every(([a, b]) => e < a || s > b)); if (r < 0) { r = rows.length; rows.push([]); } rows[r].push([s, e]);
+    return `<button class="bar ${o.ev.important ? 'imp' : ''}" style="grid-column:${s + 2}/${e + 3};grid-row:${r + 1};background:${colorOf(o.ev.color)}" data-a="editEvent" data-id="${o.ev.id}" data-d="${o.start}">${o.ev.important ? '⭐ ' : ''}${esc(o.ev.title)}</button>`;
+  }).join('');
+  // Zeitraster
+  const cols = days.map(day => {
+    const evs = timed.filter(o => o.start === day).map(o => ({ o, s: toMin(o.ev.start_time), e: Math.max(toMin(o.ev.end_time), toMin(o.ev.start_time) + 30) })).sort((a, b) => a.s - b.s);
+    const lanes = []; evs.forEach(x => { let l = lanes.findIndex(end => end <= x.s); if (l < 0) { l = lanes.length; lanes.push(0); } lanes[l] = x.e; x.l = l; });
+    const nl = Math.max(1, lanes.length);
+    const items = evs.map(x => {
+      const top = Math.max(0, (x.s - H0*60) / 60 * HOUR), bot = Math.min((H1-H0) * HOUR, (x.e - H0*60) / 60 * HOUR);
+      const h = Math.max(20, bot - top);
+      return `<button class="ev ${x.o.ev.important ? 'imp' : ''}" style="top:${top}px;height:${h}px;left:${x.l / nl * 100}%;width:calc(${100 / nl}% - 2px);background:${colorOf(x.o.ev.color)}" data-a="editEvent" data-id="${x.o.ev.id}" data-d="${day}">${x.o.ev.important ? '⭐' : ''}${esc(x.o.ev.title)}<small>${esc(x.o.ev.start_time)}</small></button>`;
+    }).join('');
+    let now = '';
+    if (day === today) { const d = new Date(), mins = d.getHours()*60 + d.getMinutes(); if (mins >= H0*60 && mins <= H1*60) now = `<div class="nowline" style="top:${(mins - H0*60)/60*HOUR}px"></div>`; }
+    return `<div class="daycol ${day === today ? 'today' : ''}" data-a="slot" data-d="${day}" style="height:${(H1-H0)*HOUR}px">${items}${now}</div>`;
+  }).join('');
+  const wsD = dparse(ws), weD = dparse(we);
+  const title = wsD.getMonth() === weD.getMonth() ? `${MONL[wsD.getMonth()]} ${wsD.getFullYear()}` : `${MON[wsD.getMonth()]} – ${MON[weD.getMonth()]} ${weD.getFullYear()}`;
+  // kommende Termine
+  const upc = allOcc(today, addDays(today, 60)).filter(o => o.end >= today).sort((a, b) => (a.start < today ? today : a.start).localeCompare(b.start < today ? today : b.start) || toMin(a.ev.start_time) - toMin(b.ev.start_time)).slice(0, 10);
+  m.innerHTML = `
+    <div class="calbar">
+      <button class="btn ghost small" data-a="weekPrev">‹</button>
+      <div class="t">${title}<div class="dim" style="font-weight:400">KW ${isoWeek(wsD)}</div></div>
+      <button class="btn ghost small" data-a="weekNext">›</button>
+    </div>
+    <div class="row" style="margin-bottom:10px"><button class="btn ghost small" data-a="weekToday">Heute</button><input type="month" id="monthPick" value="${ws.slice(0,7)}" style="flex:1;padding:7px 10px"></div>
+    <div class="cal">
+      <div class="cal-head"><div></div>${days.map((d, i) => `<div class="${d === today ? 'today' : ''}">${WD[i]}<b>${dparse(d).getDate()}</b></div>`).join('')}</div>
+      <div class="alldays">${barHtml}</div>
+      <div class="cal-body" id="calBody"><div class="hours">${[...Array(H1-H0)].map((_, i) => `<div>${i ? pad(H0+i) : ''}</div>`).join('')}</div>${cols}</div>
+    </div>
+    <h3 style="margin:22px 0 6px">Demnächst</h3>
+    <div class="card" style="padding:4px 14px">${upc.length ? upc.map(o => { const d = dparse(o.start < today ? today : o.start); return `
+      <button class="upc" style="width:100%;text-align:left" data-a="editEvent" data-id="${o.ev.id}" data-d="${o.start}">
+        <div class="d"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span></div><span class="cdot" style="background:${colorOf(o.ev.color)}"></span>
+        <div class="grow"><div style="font-weight:600">${o.ev.important ? '⭐ ' : ''}${esc(o.ev.title)}</div>
+        <div class="dim">${o.ev.all_day ? 'ganztägig' : `${esc(o.ev.start_time)}–${esc(o.ev.end_time)}`}${o.end > o.start ? ` · bis ${fmtDate(o.end)}` : ''}${o.ev.recurrence ? ' · 🔁' : ''}</div></div>${badge(o.ev.author)}</button>`; }).join('')
+      : '<div class="empty" style="padding:20px">Keine Termine in den nächsten 60 Tagen.</div>'}</div>
+    <button class="fab" data-a="newEvent">＋</button>`;
+  $('#monthPick').onchange = e => { if (e.target.value) { S.weekStart = mondayOf(e.target.value + '-01'); renderMain(); } };
+  const cb = $('#calBody'); if (cb && !cb.dataset.scrolled) { cb.scrollTop = (Math.max(H0, Math.min(new Date().getHours() - 1, H1 - 6)) - H0) * HOUR; }
+}
+function isoWeek(d) { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((t - y) / 864e5 + 1) / 7); }
+
+/* ======================= Modals ======================= */
+function modal(html, onMount) {
+  $('#modal').innerHTML = `<div class="modal-bg" data-a="closeModalBg"><div class="modal">${html}</div></div>`;
+  onMount && onMount($('#modal .modal'));
+  hydrateImages($('#modal'));
+}
+function closeModal() { $('#modal').innerHTML = ''; }
+function confirmDlg(text, okLabel = 'Löschen') {
+  return new Promise(res => {
+    modal(`<h2>${esc(text)}</h2><div class="dim">Das kann nicht rückgängig gemacht werden.</div>
+      <div class="row" style="margin-top:18px"><button class="btn ghost grow" id="cNo">Abbrechen</button><button class="btn danger grow" id="cYes">${esc(okLabel)}</button></div>`);
+    $('#cNo').onclick = () => { closeModal(); res(false); };
+    $('#cYes').onclick = () => { closeModal(); res(true); };
+  });
+}
+function prompted(title, value = '', placeholder = '') {
+  return new Promise(res => {
+    modal(`<h2>${esc(title)}</h2><form id="pf"><input type="text" id="pv" value="${esc(value)}" placeholder="${esc(placeholder)}" maxlength="120">
+      <div class="row" style="margin-top:14px"><button type="button" class="btn ghost grow" id="pc">Abbrechen</button><button class="btn grow">OK</button></div></form>`);
+    const i = $('#pv'); setTimeout(() => { i.focus(); i.select(); }, 50);
+    $('#pc').onclick = () => { closeModal(); res(null); };
+    $('#pf').onsubmit = e => { e.preventDefault(); const v = i.value.trim(); closeModal(); res(v || null); };
+  });
+}
+function menu(title, items) {
+  return new Promise(res => {
+    modal(`<h2>${esc(title)}</h2><div class="menu">${items.map((it, i) => `<button class="btn ${it.danger ? 'danger' : 'ghost'} block" data-i="${i}">${it.label}</button>`).join('')}
+      <button class="btn ghost block" data-i="-1" style="opacity:.7">Abbrechen</button></div>`, el => {
+      el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { closeModal(); res(+b.dataset.i >= 0 ? items[+b.dataset.i].v : null); });
+    });
+  });
+}
+
+/* ---------- Notiz-Editor ---------- */
+function noteEditor(note = null) {
+  const imgs = note ? noteImages(note).map(ref => ({ ref })) : [];
+  let drawing = note?.drawing || null, drawingBlob = null;
+  const cats = [...S.cats].sort(bySort);
+  const draw = () => modal(`
+    <h2>${note ? 'Eintrag bearbeiten' : 'Neuer Eintrag'}</h2>
+    <label class="f">Kategorie</label><select id="neCat">${cats.map(c => `<option ${c.name === (note?.category || S.curCat) ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
+    <label class="f">Text <span class="dim">(**fett**, *kursiv*, - Liste)</span></label><textarea id="neText" placeholder="Was wünschst du dir für eure Zukunft?">${esc(note?.text || '')}</textarea>
+    <div class="thumbs" id="neThumbs"></div>
+    <div class="row" style="margin-top:12px;flex-wrap:wrap">
+      <label class="btn ghost small">🖼️ Bilder<input type="file" accept="image/*" multiple id="neFiles" hidden></label>
+      <button class="btn ghost small" id="neDraw">✏️ ${drawing || drawingBlob ? 'Zeichnung ändern' : 'Zeichnen'}</button>
+      ${drawing || drawingBlob ? `<button class="btn ghost small" id="neDrawDel">🗑️ Zeichnung</button>` : ''}
+    </div>
+    <div class="row" style="margin-top:18px"><button class="btn ghost grow" id="neCancel">Abbrechen</button><button class="btn grow" id="neSave">Speichern</button></div>`, el => {
+      const thumbs = () => { $('#neThumbs').innerHTML = imgs.map((it, i) => `<div class="t"><img ${it.local ? `src="${it.local}"` : `data-ref="${esc(it.ref)}"`}><button data-rm="${i}">✕</button></div>`).join('')
+          + (drawingBlob ? `<div class="t"><img src="${URL.createObjectURL(drawingBlob)}" style="background:#fff"></div>` : drawing ? `<div class="t"><img data-ref="${esc(drawing)}" style="background:#fff"></div>` : '');
+        hydrateImages($('#neThumbs'));
+        $('#neThumbs').querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { imgs.splice(+b.dataset.rm, 1); thumbs(); }); };
+      thumbs();
+      $('#neFiles').onchange = e => { for (const f of e.target.files) imgs.push({ file: f, local: URL.createObjectURL(f) }); thumbs(); };
+      $('#neCancel').onclick = closeModal;
+      $('#neDraw').onclick = () => { const txt = $('#neText').value, cat = $('#neCat').value; drawPad(blob => { if (blob) drawingBlob = blob; if (note) note = { ...note }; keep = { txt, cat }; draw(); restore(); }); };
+      if ($('#neDrawDel')) $('#neDrawDel').onclick = () => { const txt = $('#neText').value, cat = $('#neCat').value; drawing = null; drawingBlob = null; keep = { txt, cat }; draw(); restore(); };
+      $('#neSave').onclick = async () => {
+        const btn = $('#neSave'); btn.disabled = true; btn.textContent = 'Speichere…';
+        try {
+          const id = note?.id || uid();
+          const refs = [];
+          for (const it of imgs) {
+            if (it.ref) refs.push(it.ref);
+            else { const { blob } = await compressImage(it.file); refs.push(await upload(`notes/${id}/${uid()}.jpg`, blob)); }
+          }
+          let dref = drawing;
+          if (drawingBlob) dref = await upload(`notes/${id}/drawing-${Date.now()}.png`, drawingBlob, 'image/png');
+          const row = { category: $('#neCat').value, text: $('#neText').value.trim(), images: refs, drawing: dref, updated_at: new Date().toISOString() };
+          if (!row.text && !refs.length && !dref) { toast('Schreib etwas oder füge ein Bild hinzu'); btn.disabled = false; btn.textContent = 'Speichern'; return; }
+          if (note) { const { error } = await sb.from('zp_notes').update(row).eq('id', id); if (error) throw error; }
+          else {
+            const { error } = await sb.from('zp_notes').insert({ id, ...row }); if (error) throw error;
+            const snip = row.text ? `: ${row.text.replace(/\s+/g, ' ').slice(0, 60)}${row.text.length > 60 ? '…' : ''}` : '';
+            await activity('planner', `hat etwas bei „${row.category}“ eingetragen${snip}`, id);
+          }
+          S.curCat = row.category; localStorage.setItem('zp-cat', S.curCat);
+          closeModal(); await loadTable('zp_notes'); render();
+        } catch (err) { console.error(err); toast('Fehler beim Speichern: ' + (err.message || err)); btn.disabled = false; btn.textContent = 'Speichern'; }
+      };
+    });
+  let keep = null;
+  const restore = () => { if (keep) { $('#neText').value = keep.txt; $('#neCat').value = keep.cat; } };
+  draw();
+}
+function drawPad(done) {
+  let color = '#222', size = 5;
+  modal(`<h2>Zeichnen ✏️</h2><canvas class="draw" id="cv"></canvas>
+    <div class="pal">${['#222','#e63946','#f4a261','#2a9d8f','#457b9d','#9b5de5','#f15bb5','#ffffff'].map((c, i) => `<button data-c="${c}" class="${i ? '' : 'on'}" style="background:${c};${c === '#ffffff' ? 'border-color:#ccc' : ''}"></button>`).join('')}
+      <input type="range" min="2" max="24" value="5" id="sz" style="flex:1"></div>
+    <div class="row"><button class="btn ghost grow" id="dClear">Leeren</button><button class="btn ghost grow" id="dCancel">Zurück</button><button class="btn grow" id="dOk">Übernehmen</button></div>`, () => {
+    const cv = $('#cv'), r = cv.getBoundingClientRect(), dpr = 2;
+    cv.width = r.width * dpr; cv.height = r.height * dpr;
+    const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, r.width, r.height);
+    let drawing = false, last = null, dirty = false;
+    const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    cv.onpointerdown = e => { drawing = true; last = pos(e); cv.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(last[0], last[1], size/2, 0, 7); ctx.fillStyle = color; ctx.fill(); dirty = true; };
+    cv.onpointermove = e => { if (!drawing) return; const p = pos(e); ctx.strokeStyle = color; ctx.lineWidth = size; ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke(); last = p; };
+    cv.onpointerup = cv.onpointercancel = () => drawing = false;
+    document.querySelectorAll('.pal [data-c]').forEach(b => b.onclick = () => { color = b.dataset.c; document.querySelectorAll('.pal [data-c]').forEach(x => x.classList.toggle('on', x === b)); });
+    $('#sz').oninput = e => size = +e.target.value;
+    $('#dClear').onclick = () => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, r.width, r.height); dirty = false; };
+    $('#dCancel').onclick = () => done(null);
+    $('#dOk').onclick = () => dirty ? cv.toBlob(b => done(b), 'image/png') : done(null);
+  });
+  $('#modal .modal-bg').dataset.a = '';
+}
+
+/* ---------- Termin-Editor ---------- */
+function eventEditor(ev = null, preset = {}) {
+  const e = ev ? { ...ev } : { title: '', date: preset.date || todayStr(), end_date: null, start_time: preset.time || '18:00', end_time: preset.end || '19:00', color: 'blue', notes: '', all_day: false, important: false, recurrence: '', recurrence_end_date: null };
+  e.recurrence = e.recurrence || '';
+  const html = () => `
+    <h2>${ev ? 'Termin bearbeiten' : 'Neuer Termin'}</h2>
+    <input type="text" id="evTitle" placeholder="Titel" value="${esc(e.title)}" maxlength="120">
+    <div class="toggle"><span>Ganztägig</span><button class="sw ${e.all_day ? 'on' : ''}" data-t="all_day"></button></div>
+    <div class="row"><div class="grow"><label class="f">Von</label><input type="date" id="evDate" value="${e.date}"></div>
+      <div class="grow"><label class="f">Bis (optional)</label><input type="date" id="evEnd" value="${e.end_date || ''}"></div></div>
+    <div class="row ${e.all_day ? 'hidden' : ''}" id="evTimes"><div class="grow"><label class="f">Beginn</label><input type="time" id="evStart" value="${e.start_time}"></div>
+      <div class="grow"><label class="f">Ende</label><input type="time" id="evEndT" value="${e.end_time}"></div></div>
+    <label class="f">Farbe</label><div class="colors">${Object.entries(COLORS).map(([k, c]) => `<button data-col="${k}" title="${COLOR_NAMES[k]}" class="${(e.color||'').toLowerCase() === k ? 'on' : ''}" style="background:${c}"></button>`).join('')}</div>
+    <div class="toggle"><span>⭐ Wichtig</span><button class="sw ${e.important ? 'on' : ''}" data-t="important"></button></div>
+    <label class="f">Wiederholen</label><select id="evRec">${Object.entries(RECUR).map(([k, l]) => `<option value="${k}" ${e.recurrence === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    <div id="evRecEndWrap" class="${e.recurrence ? '' : 'hidden'}"><label class="f">Wiederholen bis (optional)</label><input type="date" id="evRecEnd" value="${e.recurrence_end_date || ''}"></div>
+    <label class="f">Notizen</label><textarea id="evNotes" style="min-height:70px">${esc(e.notes || '')}</textarea>
+    ${ev ? `<div class="dim" style="margin-top:8px">Eingetragen von ${EMO[ev.author] || ''} ${esc(ev.author || '')}</div>` : ''}
+    <div class="row" style="margin-top:16px">${ev ? `<button class="btn danger" id="evDel">🗑️</button>` : ''}<button class="btn ghost grow" id="evCancel">Abbrechen</button><button class="btn grow" id="evSave">Speichern</button></div>`;
+  modal(html(), el => {
+    el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { e[b.dataset.t] = !e[b.dataset.t]; b.classList.toggle('on', e[b.dataset.t]); if (b.dataset.t === 'all_day') $('#evTimes').classList.toggle('hidden', e.all_day); });
+    el.querySelectorAll('[data-col]').forEach(b => b.onclick = () => { e.color = b.dataset.col; el.querySelectorAll('[data-col]').forEach(x => x.classList.toggle('on', x === b)); });
+    $('#evRec').onchange = ev2 => $('#evRecEndWrap').classList.toggle('hidden', !ev2.target.value);
+    $('#evCancel').onclick = closeModal;
+    if (ev) $('#evDel').onclick = async () => { if (await confirmDlg(`„${ev.title}“ löschen?${ev.recurrence ? ' (alle Wiederholungen)' : ''}`)) { await sb.from('zp_events').delete().eq('id', ev.id); await loadTable('zp_events'); render(); } };
+    $('#evSave').onclick = async () => {
+      const row = { title: $('#evTitle').value.trim(), date: $('#evDate').value, end_date: $('#evEnd').value || null,
+        start_time: e.all_day ? '00:00' : $('#evStart').value || '00:00', end_time: e.all_day ? '23:59' : $('#evEndT').value || '23:59',
+        color: e.color, important: !!e.important, all_day: !!e.all_day, recurrence: $('#evRec').value || null,
+        recurrence_end_date: $('#evRec').value ? ($('#evRecEnd').value || null) : null, notes: $('#evNotes').value.trim() };
+      if (!row.title) return toast('Bitte einen Titel eingeben');
+      if (!row.date) return toast('Bitte ein Datum wählen');
+      if (row.end_date && row.end_date <= row.date) row.end_date = null;
+      if (!row.all_day && !row.end_date && toMin(row.end_time) <= toMin(row.start_time)) row.end_time = `${pad(Math.min(23, Math.floor(toMin(row.start_time)/60) + 1))}:${row.start_time.slice(3)}`;
+      if (ev) { const { error } = await sb.from('zp_events').update(row).eq('id', ev.id); if (error) return toast(error.message); }
+      else {
+        const { data, error } = await sb.from('zp_events').insert(row).select().single(); if (error) return toast(error.message);
+        await activity('calendar', `hat einen Termin eingetragen: ${row.title} (${fmtDate(row.date)}${row.all_day ? '' : ', ' + row.start_time + ' Uhr'})`, data.id);
+      }
+      S.weekStart = mondayOf(row.date);
+      closeModal(); await loadTable('zp_events'); render();
+    };
+  });
+  if (!ev) setTimeout(() => $('#evTitle')?.focus(), 80);
+}
+
+/* ---------- Glocke ---------- */
+function bellPanel() {
+  const acts = S.acts.slice(0, 60);
+  modal(`<div class="row"><h2 class="grow">Neuigkeiten 🔔</h2><button class="btn ghost small" id="allRead">Alles gelesen</button></div>
+    ${acts.length ? acts.map(a => {
+      const un = a.author !== S.me && a.created_at > (S.seen[a.section] || '');
+      return `<button class="act ${un ? 'unread' : ''}" style="width:100%;text-align:left" data-go="${a.section}">
+        <span class="em">${EMO[a.author] || '💛'}</span><div class="grow"><div style="font-size:15px">${esc(a.message)}</div><div class="dim">${SECTION_LABEL[a.section] || ''} · ${ago(a.created_at)}</div></div></button>`;
+    }).join('') : '<div class="empty">Noch keine Aktivitäten.</div>'}`, el => {
+    $('#allRead').onclick = async () => { await Promise.all(['planner','todo','gallery','calendar'].map(markSeen)); closeModal(); render(); };
+    el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const t = TABS.find(t => t.section === b.dataset.go); closeModal(); if (t) goTab(t.id); });
+  });
+}
+
+/* ---------- Einstellungen ---------- */
+async function pushState() {
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) return 'unsupported';
+  const reg = await navigator.serviceWorker.getRegistration(); const sub = await reg?.pushManager.getSubscription();
+  return sub ? 'on' : (Notification.permission === 'denied' ? 'denied' : 'off');
+}
+async function settingsPanel() {
+  const ps = await pushState();
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const startVal = S.settings.start ? (() => { const d = new Date(S.settings.start); return `${dstr(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`; })() : '';
+  modal(`<h2>Einstellungen</h2>
+    <div class="card" style="margin-top:12px"><div class="row">${badge(S.me)}<span class="grow dim">ist auf diesem Gerät angemeldet</span></div></div>
+    <div class="card"><b>📲 Benachrichtigungen</b>
+      <div class="dim" style="margin:4px 0 10px">Du bekommst eine Mitteilung aufs Handy, wenn ${S.me === 'David' ? 'Feli 🐋' : 'David 🐻'} etwas einträgt – und morgens eine Erinnerung an Termine von heute & morgen.</div>
+      ${ps === 'unsupported' ? (isIOS && !standalone ? `<div>Auf dem iPhone geht das nur, wenn die App auf dem Home-Bildschirm liegt: in Safari unten auf <b>Teilen ⎋</b> → <b>„Zum Home-Bildschirm“</b>, dann die App von dort öffnen.</div>` : '<div>Dieser Browser unterstützt keine Push-Mitteilungen.</div>')
+       : ps === 'denied' ? '<div>Mitteilungen sind für diese Seite blockiert. Erlaube sie in den Browser- bzw. Handy-Einstellungen.</div>'
+       : ps === 'on' ? `<div class="row"><span class="grow">✅ Aktiv auf diesem Gerät</span><button class="btn ghost small" id="pushTest">Test</button><button class="btn ghost small" id="pushOff">Aus</button></div>`
+       : `<button class="btn block" id="pushOn">Benachrichtigungen aktivieren</button>`}
+    </div>
+    <div class="card"><b>⏳ Zusammen seit</b><input type="datetime-local" id="setStart" value="${startVal}" style="margin-top:8px"><button class="btn ghost small" id="saveStart2" style="margin-top:8px">Speichern</button></div>
+    <div class="card"><b>🔑 Passwort ändern</b><input type="password" id="newPw" placeholder="Neues Passwort (mind. 8 Zeichen)" style="margin-top:8px" autocomplete="new-password"><button class="btn ghost small" id="savePw" style="margin-top:8px">Ändern</button></div>
+    <div class="card"><b>📦 Daten</b><div class="dim" style="margin:4px 0 10px">Export-Datei der alten Zite-App einlesen. Kann gefahrlos wiederholt werden – nichts wird doppelt angelegt oder gelöscht.</div>
+      <label class="btn ghost small">Export-Datei importieren<input type="file" accept=".json,application/json" id="impFile" hidden></label>
+      <button class="btn ghost small" id="fixExt" style="margin-left:6px">Externe Fotos sichern</button>
+      <div id="impState"></div></div>
+    <button class="btn ghost block" id="logout">Abmelden</button>
+    <button class="btn ghost block" id="closeSet" style="margin-top:8px">Schließen</button>`, () => {
+    $('#closeSet').onclick = closeModal;
+    $('#logout').onclick = async () => { await sb.auth.signOut(); S.me = null; closeModal(); render(); };
+    $('#saveStart2').onclick = async () => { const v = $('#setStart').value; if (!v) return; await saveStart(v); toast('Gespeichert 💛'); };
+    $('#savePw').onclick = async () => { const p = $('#newPw').value; if (p.length < 8) return toast('Mindestens 8 Zeichen'); const { error } = await sb.auth.updateUser({ password: p }); toast(error ? error.message : 'Passwort geändert ✅'); if (!error) $('#newPw').value = ''; };
+    $('#pushOn') && ($('#pushOn').onclick = async () => { await enablePush(); settingsPanel(); });
+    $('#pushOff') && ($('#pushOff').onclick = async () => { await disablePush(); settingsPanel(); });
+    $('#pushTest') && ($('#pushTest').onclick = testPush);
+    $('#impFile').onchange = e => e.target.files[0] && importExport(e.target.files[0]);
+    $('#fixExt').onclick = () => rescueExternal();
+  });
+}
+async function saveStart(v) {
+  const iso = new Date(v).toISOString();
+  await sb.from('zp_settings').upsert({ key: 'start', value: iso, updated_at: new Date().toISOString() });
+  S.settings.start = iso; render();
+}
+function b64ToU8(b) { const p = '='.repeat((4 - b.length % 4) % 4); const s = atob((b + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(s, c => c.charCodeAt(0)); }
+async function enablePush() {
+  try {
+    const perm = await Notification.requestPermission(); if (perm !== 'granted') return toast('Mitteilungen nicht erlaubt');
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(VAPID_PUBLIC) });
+    const j = sub.toJSON();
+    const { error } = await sb.from('zp_push_subs').upsert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, author: S.me }, { onConflict: 'endpoint' });
+    if (error) throw error;
+    toast('Benachrichtigungen aktiv ✅');
+  } catch (e) { console.error(e); toast('Hat nicht geklappt: ' + e.message); }
+}
+async function disablePush() {
+  const reg = await navigator.serviceWorker.getRegistration(); const sub = await reg?.pushManager.getSubscription();
+  if (sub) { await sb.from('zp_push_subs').delete().eq('endpoint', sub.endpoint); await sub.unsubscribe(); }
+  toast('Benachrichtigungen aus');
+}
+async function testPush() {
+  const { data: { session } } = await sb.auth.getSession();
+  const r = await fetch(`${SB_URL}/functions/v1/zp-push`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}`, apikey: SB_KEY }, body: '{}' });
+  const j = await r.json().catch(() => ({})); toast(j.sent ? 'Test gesendet – kommt gleich 📲' : 'Kein Gerät gefunden – bitte neu aktivieren');
+}
+
+/* ---------- Import der Zite-Exportdatei ---------- */
+async function importExport(file) {
+  const st = $('#impState');
+  const log = (t, p) => { st.innerHTML = `<div class="pbar"><i style="width:${p ?? 0}%"></i></div><div class="dim">${esc(t)}</div>`; };
+  try {
+    log('Datei wird gelesen…', 1);
+    const json = JSON.parse(await file.text());
+    const D = json.data || json;
+    const ids = a => (Array.isArray(a) ? a[0] : a) || null;
+    const iso = v => v || new Date().toISOString();
+    const normColor = c => { c = String(c || 'blue').toLowerCase(); if (c === 'türkis' || c === 'teal' || c === 'cyan') c = 'turquoise'; if (c === 'lila' || c === 'violet') c = 'purple'; return COLORS[c] ? c : 'blue'; };
+    const recur = r => (!r || r === 'none') ? null : (['daily','weekly','biweekly','monthly'].includes(r) ? r : r === 'every2weeks' || r === '2weeks' ? 'biweekly' : null);
+    const dataUrlBlob = async d => (await fetch(d)).blob();
+    const up = async (table, rows) => { for (let i = 0; i < rows.length; i += 200) { const { error } = await sb.from(table).upsert(rows.slice(i, i + 200), { onConflict: 'id' }); if (error) throw new Error(table + ': ' + error.message); } };
+
+    // 1) Kategorien
+    log('Kategorien…', 3);
+    await up('zp_categories', (D.plannerCategories || []).map(c => ({ id: c.id, name: c.name, sort_order: c.sortOrder, is_default: !!c.isDefault })));
+    // fehlende Kategorien (aus Notizen) ergänzen
+    const catNames = new Set((D.plannerCategories || []).map(c => c.name));
+    const missingCats = [...new Set((D.plannerNotes || []).map(n => n.category).filter(c => c && !catNames.has(c)))];
+    if (missingCats.length) await up('zp_categories', missingCats.map(name => ({ id: uid(), name })));
+
+    // 2) Notizen inkl. Bilder
+    const notes = D.plannerNotes || [];
+    let k = 0;
+    for (const n of notes) {
+      k++; log(`Zukunft & Planen: Eintrag ${k}/${notes.length}`, 5 + k / notes.length * 25);
+      let imgs = n.images; if (typeof imgs === 'string') { try { imgs = JSON.parse(imgs || '[]'); } catch { imgs = []; } }
+      const refs = [];
+      for (let i = 0; i < (imgs || []).length; i++) {
+        const im = imgs[i]; const src = typeof im === 'string' ? im : (im?.url || im?.data || im?.src);
+        if (!src) continue;
+        if (src.startsWith('data:')) { const b = await dataUrlBlob(src); refs.push(await upload(`notes/${n.id}/import-${i}.${b.type.includes('png') ? 'png' : 'jpg'}`, b)); }
+        else refs.push(src);
+      }
+      let drawing = n.drawing || null;
+      if (drawing && String(drawing).startsWith('data:')) { const b = await dataUrlBlob(drawing); drawing = await upload(`notes/${n.id}/drawing-import.png`, b, b.type || 'image/png'); }
+      await up('zp_notes', [{ id: n.id, category: n.category || 'Allgemein', text: n.text || '', images: refs, drawing, sort_order: n.sortOrder, author: n.author || null, created_at: iso(n.createdAt) }]);
+    }
+    const noteIds = new Set(notes.map(n => n.id));
+    log('Reaktionen & Kommentare…', 31);
+    const seenR = new Set();
+    await up('zp_reactions', (D.plannerReactions || []).filter(r => noteIds.has(ids(r.noteId)) && !seenR.has(r.noteId + r.emoji + r.author) && seenR.add(r.noteId + r.emoji + r.author))
+      .map(r => ({ id: r.id, note_id: ids(r.noteId), emoji: r.emoji, author: r.author, created_at: iso(r.createdAt) })));
+    await up('zp_comments', (D.plannerComments || []).filter(c => noteIds.has(ids(c.noteId))).map(c => ({ id: c.id, note_id: ids(c.noteId), text: c.text || '', author: c.author, created_at: iso(c.createdAt) })));
+
+    // 3) To-Dos
+    log('To-Dos…', 33);
+    await up('zp_todos', (D.todos || []).map(t => ({ id: t.id, title: t.title || '', done: !!t.done, sort_order: t.sortOrder, author: t.author, created_at: iso(t.createdAt) })));
+    const todoIds = new Set((D.todos || []).map(t => t.id));
+    await up('zp_subtasks', (D.subtasks || []).filter(s => todoIds.has(ids(s.todo))).map(s => ({ id: s.id, todo_id: ids(s.todo), text: s.text || '', done: !!s.done, sort_order: s.sortOrder })));
+
+    // 4) Kalender
+    log('Kalender…', 35);
+    await up('zp_events', (D.calendarEvents || []).map(e => ({ id: e.id, title: e.title || '(ohne Titel)', date: e.date, end_date: e.endDate || null, start_time: e.startTime || '00:00', end_time: e.endTime || '23:59',
+      color: normColor(e.color), author: e.author, notes: e.notes || '', all_day: !!e.allDay, important: !!e.important, recurrence: recur(e.recurrence), recurrence_end_date: e.recurrenceEndDate || null, created_at: iso(e.createdAt) })));
+
+    // 5) Alben & Fotos
+    log('Alben…', 37);
+    await up('zp_albums', (D.galleryAlbums || []).map(a => ({ id: a.id, title: a.title || 'Album', sort_order: a.sortOrder, author: a.author, created_at: iso(a.createdAt) })));
+    const albumIds = new Set((D.galleryAlbums || []).map(a => a.id));
+    const photos = (D.galleryPhotos || []).filter(p => albumIds.has(ids(p.album)));
+    const existing = new Map(S.photos.map(p => [p.id, p]));
+    let ext = 0;
+    for (let i = 0; i < photos.length; i++) {
+      const p = photos[i];
+      log(`Fotos: ${i + 1}/${photos.length}`, 38 + (i + 1) / photos.length * 57);
+      const row = { id: p.id, album_id: ids(p.album), caption: p.caption || '', sort_order: p.sortOrder, author: p.author, created_at: iso(p.createdAt), path: null, url: null };
+      const ex = existing.get(p.id);
+      if (ex?.path) row.path = ex.path; // schon gesichert
+      else if (p.imageData) { const b = await dataUrlBlob(p.imageData); row.path = (await upload(`photos/${row.album_id}/${p.id}.jpg`, b)).slice(3); }
+      else if (p.imageUrl) {
+        try { const r = await fetch(p.imageUrl); if (!r.ok) throw 0; const b = await r.blob(); row.path = (await upload(`photos/${row.album_id}/${p.id}.jpg`, b)).slice(3); }
+        catch { row.url = p.imageUrl; ext++; }
+      }
+      await up('zp_photos', [row]);
+    }
+
+    // 6) Aktivitäten (alte – lösen keine Benachrichtigung aus)
+    log('Aktivitäten…', 97);
+    const sec = s => ({ planner: 'planner', todo: 'todo', gallery: 'gallery', calendar: 'calendar' }[s] || 'planner');
+    await up('zp_activities', (D.activities || []).map(a => ({ id: a.id, message: a.message || '', section: sec(a.section), author: a.author, created_at: iso(a.createdAt) })));
+
+    log(`Fertig ✅ ${notes.length} Einträge, ${photos.length} Fotos, ${(D.calendarEvents || []).length} Termine übernommen.` + (ext ? ` ${ext} Fotos liegen noch bei Zite – „Externe Fotos sichern“ später nochmal tippen.` : ''), 100);
+    await refreshAll();
+  } catch (e) { console.error(e); log('Fehler: ' + (e.message || e) + ' – einfach nochmal starten, bereits Übernommenes bleibt erhalten.', 0); }
+}
+async function rescueExternal() {
+  const st = $('#impState');
+  const ext = S.photos.filter(p => !p.path && p.url);
+  if (!ext.length) { st.innerHTML = '<div class="dim" style="margin-top:8px">Alle Fotos liegen schon sicher im eigenen Speicher ✅</div>'; return; }
+  let ok = 0;
+  for (let i = 0; i < ext.length; i++) {
+    const p = ext[i];
+    st.innerHTML = `<div class="pbar"><i style="width:${(i + 1) / ext.length * 100}%"></i></div><div class="dim">Sichere Foto ${i + 1}/${ext.length}…</div>`;
+    try {
+      const r = await fetch(p.url); if (!r.ok) throw 0; const b = await r.blob();
+      const path = (await upload(`photos/${p.album_id}/${p.id}.jpg`, b)).slice(3);
+      await sb.from('zp_photos').update({ path }).eq('id', p.id); ok++;
+    } catch {}
+  }
+  st.innerHTML = `<div class="dim" style="margin-top:8px">${ok} von ${ext.length} Fotos gesichert.${ok < ext.length ? ' Die restlichen werden weiter direkt von Zite angezeigt.' : ' ✅'}</div>`;
+  await loadTable('zp_photos'); renderMain();
+}
+
+/* ======================= Aktionen ======================= */
+function goTab(id) {
+  S.tab = id; history.replaceState(null, '', '#' + id); S.openPicker = null;
+  const t = TABS.find(t => t.id === id); if (t?.section) markSeen(t.section);
+  render(); window.scrollTo(0, 0);
+}
+document.addEventListener('click', async ev => {
+  const el = ev.target.closest('[data-a]'); if (!el) return;
+  const a = el.dataset.a, id = el.dataset.id;
+  if (a === 'closeModalBg') { if (ev.target === el) closeModal(); return; }
+  switch (a) {
+    case 'who': loginWho = el.dataset.n; renderLogin(); break;
+    case 'tab': goTab(el.dataset.id); break;
+    case 'bell': bellPanel(); break;
+    case 'settings': settingsPanel(); break;
+    case 'saveStart': { const v = $('#startIn').value; if (v) await saveStart(v); break; }
+    // Planer
+    case 'cat': S.curCat = el.dataset.n; localStorage.setItem('zp-cat', S.curCat); renderMain(); break;
+    case 'addCat': { const n = await prompted('Neue Kategorie', '', 'z. B. 🐶 Haustier'); if (!n) break; if (S.cats.find(c => c.name === n)) { toast('Gibt es schon'); break; }
+      await sb.from('zp_categories').insert({ name: n, sort_order: S.cats.length }); S.curCat = n; await loadTable('zp_categories'); renderMain(); break; }
+    case 'catMenu': {
+      const c = S.cats.find(c => c.name === S.curCat); if (!c) break;
+      const count = S.notes.filter(n => n.category === c.name).length;
+      const v = await menu(c.name, [{ label: '✏️ Umbenennen', v: 'ren' }, { label: '🗑️ Kategorie löschen', v: 'del', danger: true }]);
+      if (v === 'ren') { const n = await prompted('Umbenennen', c.name); if (n && n !== c.name) { await sb.from('zp_categories').update({ name: n }).eq('id', c.id); await sb.from('zp_notes').update({ category: n }).eq('category', c.name); S.curCat = n; await Promise.all([loadTable('zp_categories'), loadTable('zp_notes')]); renderMain(); } }
+      if (v === 'del') {
+        if (count) { toast(`Erst die ${count} Einträge löschen oder verschieben 🙂`); break; }
+        if (await confirmDlg(`Kategorie „${c.name}“ löschen?`)) { await sb.from('zp_categories').delete().eq('id', c.id); S.curCat = null; await loadTable('zp_categories'); renderMain(); }
+      }
+      break; }
+    case 'newNote': if (!S.cats.length) { toast('Leg zuerst eine Kategorie an'); break; } noteEditor(); break;
+    case 'noteMenu': { const n = S.notes.find(x => x.id === id); const v = await menu('Eintrag', [{ label: '✏️ Bearbeiten', v: 'edit' }, { label: '🗑️ Löschen', v: 'del', danger: true }]);
+      if (v === 'edit') noteEditor(n);
+      if (v === 'del' && await confirmDlg('Eintrag wirklich löschen?')) { await sb.from('zp_notes').delete().eq('id', id); await loadTable('zp_notes'); renderMain(); }
+      break; }
+    case 'picker': S.openPicker = S.openPicker === id ? null : id; renderMain(); break;
+    case 'react': {
+      const e = el.dataset.e; const mine = S.reactions.find(r => r.note_id === id && r.emoji === e && r.author === S.me);
+      S.openPicker = null;
+      if (mine) { S.reactions = S.reactions.filter(r => r !== mine); renderMain(); await sb.from('zp_reactions').delete().eq('id', mine.id); }
+      else { const row = { id: uid(), note_id: id, emoji: e, author: S.me, created_at: new Date().toISOString() }; S.reactions.push(row); renderMain(); await sb.from('zp_reactions').insert(row); }
+      break; }
+    case 'delComment': if (await confirmDlg('Kommentar löschen?')) { await sb.from('zp_comments').delete().eq('id', id); await loadTable('zp_comments'); renderMain(); } break;
+    case 'viewImg': { const n = S.notes.find(x => x.id === el.dataset.note); openLightbox(noteImages(n).map(ref => ({ ref })), +el.dataset.i, 'note'); break; }
+    // To-Do
+    case 'toggleTodo': { const t = S.todos.find(x => x.id === id); t.done = !t.done; renderMain(); await sb.from('zp_todos').update({ done: t.done }).eq('id', id); break; }
+    case 'toggleSub': { const s = S.subtasks.find(x => x.id === id); s.done = !s.done; renderMain(); await sb.from('zp_subtasks').update({ done: s.done }).eq('id', id); break; }
+    case 'delSub': S.subtasks = S.subtasks.filter(s => s.id !== id); renderMain(); await sb.from('zp_subtasks').delete().eq('id', id); break;
+    case 'openSub': S.openSubAdd = id; renderMain(); setTimeout(() => $(`form[data-f=sub][data-id="${id}"] input`)?.focus(), 30); break;
+    case 'todoMenu': { const t = S.todos.find(x => x.id === id); const v = await menu(t.title, [{ label: '✏️ Umbenennen', v: 'ren' }, { label: '🗑️ Löschen', v: 'del', danger: true }]);
+      if (v === 'ren') { const n = await prompted('Umbenennen', t.title); if (n) { await sb.from('zp_todos').update({ title: n }).eq('id', id); await loadTable('zp_todos'); renderMain(); } }
+      if (v === 'del' && await confirmDlg(`„${t.title}“ löschen?`)) { await sb.from('zp_todos').delete().eq('id', id); await Promise.all([loadTable('zp_todos'), loadTable('zp_subtasks')]); renderMain(); }
+      break; }
+    // Galerie
+    case 'openAlbum': S.curAlbum = id; renderMain(); window.scrollTo(0, 0); break;
+    case 'backAlbums': S.curAlbum = null; renderMain(); break;
+    case 'newAlbum': { const t = await prompted('Neues Album', '', 'z. B. Weihnachten 2026 🎄'); if (!t) break;
+      const { data } = await sb.from('zp_albums').insert({ title: t }).select().single();
+      await activity('gallery', `hat ein neues Album erstellt: ${t}`, data?.id); await loadTable('zp_albums'); S.curAlbum = data?.id; renderMain(); break; }
+    case 'albumMenu': { const al = S.albums.find(x => x.id === S.curAlbum); const v = await menu(al.title, [{ label: '✏️ Umbenennen', v: 'ren' }, { label: '🗑️ Album löschen', v: 'del', danger: true }]);
+      if (v === 'ren') { const n = await prompted('Umbenennen', al.title); if (n) { await sb.from('zp_albums').update({ title: n }).eq('id', al.id); await loadTable('zp_albums'); renderMain(); } }
+      if (v === 'del' && await confirmDlg(`Album „${al.title}“ mit ${albumPhotos(al.id).length} Fotos löschen?`)) {
+        const paths = albumPhotos(al.id).filter(p => p.path).map(p => p.path);
+        await sb.from('zp_albums').delete().eq('id', al.id); if (paths.length) await sb.storage.from(BUCKET).remove(paths);
+        S.curAlbum = null; await Promise.all([loadTable('zp_albums'), loadTable('zp_photos')]); renderMain(); }
+      break; }
+    case 'addPhotos': {
+      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true;
+      inp.onchange = async () => {
+        const files = [...inp.files]; if (!files.length) return; const albumId = S.curAlbum; const al = S.albums.find(x => x.id === albumId);
+        let n = 0;
+        for (const f of files) {
+          toast(`Lade Foto ${++n}/${files.length} hoch…`, 1500);
+          const pid = uid(); const { blob, w, h } = await compressImage(f);
+          try { const ref = await upload(`photos/${albumId}/${pid}.jpg`, blob); await sb.from('zp_photos').insert({ id: pid, album_id: albumId, path: ref.slice(3), width: w, height: h }); } catch (e) { toast('Fehler: ' + e.message); }
+        }
+        await activity('gallery', `hat ${files.length === 1 ? 'ein Foto' : files.length + ' Fotos'} zu „${al?.title}“ hinzugefügt`, albumId);
+        await loadTable('zp_photos'); renderMain(); toast('Fertig 📸');
+      };
+      inp.click(); break; }
+    case 'openPhoto': openLightbox(null, +el.dataset.i, 'album'); break;
+    case 'lbClose': $('#lightbox')?.remove(); break;
+    case 'lbPrev': lbIndex--; renderLightbox(); break;
+    case 'lbNext': lbIndex++; renderLightbox(); break;
+    case 'photoMenu': { const p = lbList[lbIndex].p;
+      const v = await menu('Foto', [{ label: '✏️ Bildunterschrift', v: 'cap' }, { label: '🖼️ Als Albumcover', v: 'cover' }, { label: '🗑️ Foto löschen', v: 'del', danger: true }]);
+      if (v === 'cap') { const c = await prompted('Bildunterschrift', p.caption || ''); if (c !== null) { await sb.from('zp_photos').update({ caption: c }).eq('id', p.id); await loadTable('zp_photos'); renderLightbox(); renderMain(); } }
+      if (v === 'cover') { await sb.from('zp_albums').update({ cover_photo: p.id }).eq('id', p.album_id); await loadTable('zp_albums'); toast('Cover gesetzt'); }
+      if (v === 'del' && await confirmDlg('Foto löschen?')) { await sb.from('zp_photos').delete().eq('id', p.id); if (p.path) await sb.storage.from(BUCKET).remove([p.path]); await loadTable('zp_photos'); renderLightbox(); renderMain(); }
+      break; }
+    // Kalender
+    case 'weekPrev': S.weekStart = addDays(S.weekStart, -7); renderMain(); break;
+    case 'weekNext': S.weekStart = addDays(S.weekStart, 7); renderMain(); break;
+    case 'weekToday': S.weekStart = mondayOf(todayStr()); renderMain(); break;
+    case 'newEvent': eventEditor(); break;
+    case 'editEvent': ev.stopPropagation(); eventEditor(S.events.find(x => x.id === id)); break;
+    case 'slot': { if (ev.target !== el) break; const r = el.getBoundingClientRect(); const mins = H0*60 + Math.floor((ev.clientY - r.top) / HOUR * 2) * 30;
+      eventEditor(null, { date: el.dataset.d, time: `${pad(Math.floor(mins/60))}:${pad(mins%60)}`, end: `${pad(Math.min(23, Math.floor(mins/60) + 1))}:${pad(mins%60)}` }); break; }
+  }
+});
+document.addEventListener('submit', async ev => {
+  const f = ev.target.closest('form[data-f]'); if (!f) return; ev.preventDefault();
+  const inp = f.querySelector('input'); const v = inp.value.trim(); if (!v) return; inp.value = '';
+  const kind = f.dataset.f, id = f.dataset.id;
+  if (kind === 'comment') {
+    const row = { id: uid(), note_id: id, text: v, author: S.me, created_at: new Date().toISOString() }; S.comments.push(row); renderMain();
+    await sb.from('zp_comments').insert(row);
+    await activity('planner', `hat kommentiert: „${v.slice(0, 60)}“`, id);
+  }
+  if (kind === 'todo') {
+    const { data } = await sb.from('zp_todos').insert({ title: v, sort_order: -Date.now() % 1e9 }).select().single();
+    await activity('todo', `hat einen To-Do-Punkt hinzugefügt: ${v}`, data?.id); await loadTable('zp_todos'); renderMain();
+    setTimeout(() => $('form[data-f=todo] input')?.focus(), 30);
+  }
+  if (kind === 'sub') {
+    const n = S.subtasks.filter(s => s.todo_id === id).length;
+    const row = { id: uid(), todo_id: id, text: v, sort_order: n }; S.subtasks.push(row); renderMain();
+    setTimeout(() => $(`form[data-f=sub][data-id="${id}"] input`)?.focus(), 30);
+    await sb.from('zp_subtasks').insert(row);
+  }
+});
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TABS.find(t => t.id === h) && h !== S.tab) goTab(h); });
+
+/* ======================= Start ======================= */
+async function boot() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { S.me = null; return render(); }
+  const { data: me } = await sb.rpc('zp_me');
+  if (!me) { await sb.auth.signOut(); S.me = null; toast('Kein Zugang'); return render(); }
+  S.me = me; render();
+  await loadAll();
+  const t = TABS.find(t => t.id === S.tab); if (t?.section) markSeen(t.section);
+  render(); startRealtime();
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(console.error);
+navigator.serviceWorker?.addEventListener('message', e => { if (e.data?.tab) goTab(e.data.tab); });
+sb.auth.onAuthStateChange((evt) => { if (evt === 'SIGNED_OUT') { S.me = null; render(); } });
+boot();
+</script>
+</body>
+</html>
