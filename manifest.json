@@ -2,6 +2,7 @@
   "name": "Zukunftsplaner",
   "short_name": "Zukunftsplaner",
   "description": "David 🐻 & Feli 🐋 – unsere gemeinsame Planungs-App",
+  "id": "/zukunftsplaner/app",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
