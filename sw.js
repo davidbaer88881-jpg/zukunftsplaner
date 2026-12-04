@@ -1,6 +1,6 @@
 // Zukunftsplaner Service Worker
-const CACHE = 'zp-v7';
-const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-180.png'];
+const CACHE = 'zp-v8';
+const SHELL = ['./', './index.html', './manifest.json', './app-icon-192.png', './app-icon-512.png', './app-icon-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
@@ -11,7 +11,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data.json(); } catch { d = { title: 'Zukunftsplaner', body: e.data?.text() || '' }; }
   e.waitUntil(self.registration.showNotification(d.title || 'Zukunftsplaner', {
-    body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag, renotify: true, data: { url: d.url || './' },
+    body: d.body || '', icon: 'app-icon-192.png', badge: 'app-icon-192.png', tag: d.tag, renotify: true, data: { url: d.url || './' },
   }));
 });
 self.addEventListener('notificationclick', e => {
