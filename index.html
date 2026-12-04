@@ -12,8 +12,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
 <style>
 :root{
   --bg:#120c0b; --bg2:#1c1412; --card:#211816; --card-hi:#2a1f1c; --line:#ffffff12; --line2:#ffffff1f;
@@ -258,7 +258,7 @@ body{background:var(--bg)}
 body:before{background:radial-gradient(70vw 40vh at 50% 0%,#d4628a12,transparent 70%)}
 header{background:linear-gradient(90deg,#161a2e,#1d1a2f);border-bottom:1px solid var(--line);padding:calc(var(--safe-t) + 12px) 14px 12px;backdrop-filter:none}
 header h1{font-weight:800;font-size:22px;letter-spacing:-.4px}
-.logo{width:42px;height:42px;border-radius:21px;background:#232a42;box-shadow:none;font-size:20px}
+.logo{width:42px;height:42px;border-radius:13px;background:#232a42;box-shadow:0 4px 14px -4px #d4628a88;font-size:20px;object-fit:cover}
 .iconbtn{background:none;border:0;color:#9aa1bb;width:40px;height:40px}
 .iconbtn svg{width:25px;height:25px}
 .dot{color:#fff;background:var(--accent2);box-shadow:none}
@@ -496,7 +496,7 @@ function render() {
   const totalUnread = unread();
   $('#app').innerHTML = `
     <header>
-      <div class="logo">🩷</div>
+      <img class="logo" src="icon-192.png" alt="">
       <h1>${esc(tab.title)}</h1>
       <button class="iconbtn" data-a="bell" aria-label="Neuigkeiten">${BELL}${totalUnread ? `<span class="dot">${totalUnread > 99 ? '99+' : totalUnread}</span>` : ''}</button>
       <button class="iconbtn" data-a="settings" aria-label="Einstellungen">${GEAR}</button>
