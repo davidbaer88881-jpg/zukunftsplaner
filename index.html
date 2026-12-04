@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Zukunftsplaner</title>
-<meta name="theme-color" content="#120c0b">
+<meta name="theme-color" content="#161a2e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Zukunft">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
@@ -243,6 +243,65 @@ canvas.draw{width:100%;aspect-ratio:4/3;background:#fff;border-radius:16px;touch
 .menu{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .pbar{height:10px;background:#00000040;border-radius:6px;overflow:hidden;margin:12px 0}
 .pbar i{display:block;height:100%;width:0;background:var(--grad);transition:width .2s}
+
+/* ===== Zite-Look: Nachtblau + Rosa ===== */
+:root{
+  --bg:#0e1120; --bg2:#131729; --card:#161b2e; --card-hi:#1a2036; --line:#ffffff0f; --line2:#ffffff1a;
+  --text:#f2f3f8; --muted:#8a91ab; --accent:#e27c9f; --accent2:#d4628a; --gold:#f5c26b;
+  --grad:linear-gradient(135deg,#ec8fae,#d4628a);
+  --david:#7fb2ff; --feli:#f28cb3;
+  --serif:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+  --shadow:0 10px 30px -16px #000;
+}
+html,body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg)}
+body:before{background:radial-gradient(70vw 40vh at 50% 0%,#d4628a12,transparent 70%)}
+header{background:linear-gradient(90deg,#161a2e,#1d1a2f);border-bottom:1px solid var(--line);padding:calc(var(--safe-t) + 12px) 14px 12px;backdrop-filter:none}
+header h1{font-weight:800;font-size:22px;letter-spacing:-.4px}
+.logo{width:42px;height:42px;border-radius:21px;background:#232a42;box-shadow:none;font-size:20px}
+.iconbtn{background:none;border:0;color:#9aa1bb;width:40px;height:40px}
+.iconbtn svg{width:25px;height:25px}
+.dot{color:#fff;background:var(--accent2);box-shadow:none}
+nav{left:0;right:0;bottom:0;max-width:none;border-radius:0;border:0;border-top:1px solid var(--line);background:#12162a;padding:8px 4px calc(8px + var(--safe-b));box-shadow:none;backdrop-filter:none}
+nav button{color:#8a91ab;font-size:12px;font-weight:600;gap:4px;padding:6px 0 8px;border-radius:0}
+nav button svg{width:25px;height:25px}
+nav button.on{color:var(--accent);background:none;box-shadow:none}
+nav button.on:after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:26px;height:3px;border-radius:2px;background:var(--accent)}
+nav .dot{top:0;right:calc(50% - 22px)}
+main{padding-bottom:calc(110px + var(--safe-b))}
+.fab{bottom:calc(88px + var(--safe-b));color:#fff;border-radius:50%;box-shadow:0 12px 28px -8px #d4628acc}
+.btn{color:#fff;box-shadow:0 8px 20px -10px #d4628acc}
+.btn.ghost{background:#1c2238;border-color:var(--line2)}
+.chip.on{color:#fff}
+.check{border-color:#ffffff30}.check.on{color:#fff}
+.cal-head .today b{color:#fff}
+.card,.stat,.cal,.who button{background:var(--card);border:1px solid var(--line);box-shadow:none}
+.card{border-radius:22px}
+.modal{background:#151a2c}
+.modal h2,.section-title,.album-head h2,.calbar .t,.login h2{font-family:var(--serif);font-weight:800;letter-spacing:-.4px}
+input[type=text],input[type=password],input[type=date],input[type=time],input[type=datetime-local],input[type=month],textarea,select{background:#0e1222}
+.upc .d{background:#1f2540}
+.upc .d b{font-family:var(--serif);font-weight:800}
+.act.unread{background:linear-gradient(90deg,#d4628a1f,transparent)}
+/* Timer wie vorher */
+.timer-hero{padding:34px 10px 4px}
+.heartbig{width:126px;height:126px;border-radius:50%;margin:0 auto 34px;display:grid;place-items:center;background:#d4628a1a;animation:glow 2.6s ease-in-out infinite}
+.heartbig div{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#d4628a40}
+.heartbig svg{width:40px;height:40px;fill:#c9688c;animation:beat 1.4s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 10px #d4628a0d}}
+.since{color:var(--muted);font-size:19px;font-weight:500}
+.sincedate{font-size:26px;font-weight:800;margin-top:8px;letter-spacing:-.3px}
+.tgrid{gap:14px;margin:34px 0 20px}
+.tbox{background:var(--card);border:1px solid #ffffff14;border-radius:26px;padding:22px 4px 18px;box-shadow:none}
+.tbox:after{display:none}
+.tbox b{font-family:var(--serif);font-weight:800;font-size:38px;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;line-height:1.1}
+.tbox.pink b{color:#e07ea1}
+.tbox span{font-size:11.5px;font-weight:600;letter-spacing:2px;color:var(--muted)}
+.total{display:block;width:max-content;margin:0 auto 18px;padding:14px 26px;border-radius:999px;background:var(--card);border:1px solid #ffffff14;color:var(--muted);font-size:14px;letter-spacing:2px;font-weight:600}
+.total b{color:#fff;font-size:22px;letter-spacing:0;font-weight:800;margin:0 4px}
+.total small{letter-spacing:0;font-size:16px}
+.stats{margin-top:6px}
+.stat b{font-family:var(--serif);font-weight:800}
 </style>
 </head>
 <body>
@@ -264,11 +323,14 @@ const COLOR_NAMES = { red:'Rot', blue:'Blau', green:'Grün', yellow:'Gelb', purp
 const RECUR = { '':'Einmalig', daily:'Täglich', weekly:'Wöchentlich', biweekly:'Alle 2 Wochen', monthly:'Monatlich' };
 const TABS = [
   { id:'timer', ic:'⏳', label:'Timer', title:'Unsere Zeit zusammen', section:null },
-  { id:'planen', ic:'🌱', label:'Planen', title:'Zukunft & Planen', section:'planner' },
+  { id:'planen', ic:'🌱', label:'Zukunft', title:'Zukunft & Planen', section:'planner' },
   { id:'todo', ic:'✅', label:'To-Do', title:'To-Do-Liste', section:'todo' },
   { id:'galerie', ic:'📸', label:'Galerie', title:'Erinnerungsgalerie', section:'gallery' },
   { id:'kalender', ic:'📅', label:'Kalender', title:'Kalender', section:'calendar' },
 ];
+const ICONS = {"timer": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z\"/></svg>", "planen": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6z\"/><path d=\"M18 3v4M16 5h4M18 15v4M16 17h4\"/></svg>", "todo": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"3\"/><path d=\"M8 12l3 3 5-6\"/></svg>", "galerie": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\"/><circle cx=\"9\" cy=\"10\" r=\"1.6\"/><path d=\"M20.5 15.5l-4.5-4.5-8 8\"/></svg>", "kalender": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"3\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg>"};
+const BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>';
+const GEAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 const SECTION_LABEL = { planner:'Planen', todo:'To-Do', gallery:'Galerie', calendar:'Kalender' };
 
 const sb = createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'zukunftsplaner-auth' } });
@@ -434,15 +496,15 @@ function render() {
   const totalUnread = unread();
   $('#app').innerHTML = `
     <header>
-      <div class="logo">💛</div>
+      <div class="logo">🩷</div>
       <h1>${esc(tab.title)}</h1>
-      <button class="iconbtn" data-a="bell">🔔${totalUnread ? `<span class="dot">${totalUnread > 99 ? '99+' : totalUnread}</span>` : ''}</button>
-      <button class="iconbtn" data-a="settings">⚙️</button>
+      <button class="iconbtn" data-a="bell" aria-label="Neuigkeiten">${BELL}${totalUnread ? `<span class="dot">${totalUnread > 99 ? '99+' : totalUnread}</span>` : ''}</button>
+      <button class="iconbtn" data-a="settings" aria-label="Einstellungen">${GEAR}</button>
     </header>
     <main id="main"></main>
     <nav>${TABS.map(t => {
       const u = t.section ? unread(t.section) : 0;
-      return `<button data-a="tab" data-id="${t.id}" class="${t.id === S.tab ? 'on' : ''}"><span class="ic">${t.ic}</span>${t.label}${u ? `<span class="dot">${u}</span>` : ''}</button>`;
+      return `<button data-a="tab" data-id="${t.id}" class="${t.id === S.tab ? 'on' : ''}">${ICONS[t.id]}${t.label}${u ? `<span class="dot">${u}</span>` : ''}</button>`;
     }).join('')}</nav>`;
   renderMain();
 }
@@ -513,21 +575,20 @@ function viewTimer(m) {
     const now = new Date(); const r = relDiff(sd, now);
     const vals = [[r.y,'Jahre'],[r.mo,'Monate'],[r.d,'Tage'],[r.h,'Stunden'],[r.mi,'Minuten'],[r.s,'Sekunden']];
     const g = $('#tgrid'); if (!g) return clearInterval(timerInt);
-    g.innerHTML = vals.map(([v, l]) => `<div class="tbox"><b>${v}</b><span>${l}</span></div>`).join('');
+    g.innerHTML = vals.map(([v, l], i) => `<div class="tbox ${i < 3 ? 'pink' : ''}"><b>${v}</b><span>${l}</span></div>`).join('');
+    const tot = $('#ttotal'); if (tot) tot.innerHTML = `GESAMT: <b>${Math.floor((now - sd) / 864e5).toLocaleString('de-DE')}</b><small>Tage</small>`;
     const days = Math.floor((now - sd) / 864e5);
     // nächster Monatstag
     let nx = new Date(sd); nx.setFullYear(now.getFullYear(), now.getMonth()); if (nx <= now) nx.setMonth(nx.getMonth() + 1);
     const months = (nx.getFullYear() - sd.getFullYear()) * 12 + nx.getMonth() - sd.getMonth();
     const inDays = Math.ceil((nx - now) / 864e5);
     $('#tstats').innerHTML = `
-      <div class="stat"><span class="dim">Tage insgesamt</span><b>${days.toLocaleString('de-DE')}</b></div>
-      <div class="stat"><span class="dim">Stunden insgesamt</span><b>${Math.floor((now - sd)/36e5).toLocaleString('de-DE')}</b></div>
       <div class="stat" style="grid-column:span 2"><span class="dim">${months % 12 === 0 ? `${months/12}. Jahrestag` : `${months}-Monate-Tag`} 🥳</span>
       <b>${inDays <= 1 ? (inDays === 1 ? 'morgen!' : 'heute! 🎉') : `in ${inDays} Tagen`} · ${nx.getDate()}. ${MONL[nx.getMonth()]}</b></div>`;
   };
-  m.innerHTML = `<div class="timer-hero"><div class="names">🐻 <span class="heart">💛</span> 🐋</div><h2>David & Feli</h2>
-    <div class="muted">zusammen seit ${sd.getDate()}. ${MONL[sd.getMonth()]} ${sd.getFullYear()}</div></div>
-    <div class="tgrid" id="tgrid"></div><div class="stats" id="tstats"></div>`;
+  m.innerHTML = `<div class="timer-hero"><div class="heartbig"><div><svg viewBox="0 0 24 24"><path d="M12 21s-8.5-5.2-8.5-11.4A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 8.5 3.2C20.5 15.8 12 21 12 21z"/></svg></div></div>
+    <div class="since">Zusammen seit dem</div><div class="sincedate">${sd.getDate()}. ${MONL[sd.getMonth()]} ${sd.getFullYear()}</div></div>
+    <div class="tgrid" id="tgrid"></div><div class="total" id="ttotal"></div><div class="stats" id="tstats"></div>`;
   tick(); timerInt = setInterval(tick, 1000);
 }
 
