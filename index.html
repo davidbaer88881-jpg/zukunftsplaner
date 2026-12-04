@@ -971,7 +971,6 @@ async function settingsPanel() {
        : ps === 'on' ? `<div class="row"><span class="grow">✅ Aktiv auf diesem Gerät</span><button class="btn ghost small" id="pushTest">Test</button><button class="btn ghost small" id="pushOff">Aus</button></div>`
        : `<button class="btn block" id="pushOn">Benachrichtigungen aktivieren</button>`}
     </div>
-    <div class="card"><b>⏳ Zusammen seit</b><input type="datetime-local" id="setStart" value="${startVal}" style="margin-top:8px"><button class="btn ghost small" id="saveStart2" style="margin-top:8px">Speichern</button></div>
     <div class="card"><b>🔑 Passwort ändern</b><input type="password" id="newPw" placeholder="Neues Passwort (mind. 8 Zeichen)" style="margin-top:8px" autocomplete="new-password"><button class="btn ghost small" id="savePw" style="margin-top:8px">Ändern</button></div>
     <div class="card"><b>📦 Daten</b><div class="dim" style="margin:4px 0 10px">Export-Datei der alten Zite-App einlesen. Kann gefahrlos wiederholt werden – nichts wird doppelt angelegt oder gelöscht.</div>
       <label class="btn ghost small">Export-Datei importieren<input type="file" accept=".json,application/json" id="impFile" hidden></label>
@@ -981,7 +980,6 @@ async function settingsPanel() {
     <button class="btn ghost block" id="closeSet" style="margin-top:8px">Schließen</button>`, () => {
     $('#closeSet').onclick = closeModal;
     $('#logout').onclick = async () => { await sb.auth.signOut(); S.me = null; closeModal(); render(); };
-    $('#saveStart2').onclick = async () => { const v = $('#setStart').value; if (!v) return; await saveStart(v); toast('Gespeichert 💛'); };
     $('#savePw').onclick = async () => { const p = $('#newPw').value; if (p.length < 8) return toast('Mindestens 8 Zeichen'); const { error } = await sb.auth.updateUser({ password: p }); toast(error ? error.message : 'Passwort geändert ✅'); if (!error) $('#newPw').value = ''; };
     $('#pushOn') && ($('#pushOn').onclick = async () => { await enablePush(); settingsPanel(); });
     $('#pushOff') && ($('#pushOff').onclick = async () => { await disablePush(); settingsPanel(); });
