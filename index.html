@@ -971,6 +971,11 @@ async function settingsPanel() {
        : ps === 'on' ? `<div class="row"><span class="grow">✅ Aktiv auf diesem Gerät</span><button class="btn ghost small" id="pushTest">Test</button><button class="btn ghost small" id="pushOff">Aus</button></div>`
        : `<button class="btn block" id="pushOn">Benachrichtigungen aktivieren</button>`}
     </div>
+    <div class="card"><b>💡 Wünsche für die App</b>
+      <div class="dim" style="margin:4px 0 10px">${S.me === 'Feli' ? 'Was soll die App noch können oder wie soll sie aussehen? Schreib es hier rein – David bekommt sofort eine Mitteilung 🥰' : 'Hier sammelt Feli ihre Wünsche für die App.'}</div>
+      <textarea id="wishText" placeholder="Ich wünsche mir…" style="min-height:80px" maxlength="2000"></textarea>
+      <button class="btn small" id="wishSend" style="margin-top:8px">Wunsch senden 💌</button>
+      <div id="wishList" style="margin-top:12px"></div></div>
     <div class="card"><b>🔑 Passwort ändern</b><input type="password" id="newPw" placeholder="Neues Passwort (mind. 8 Zeichen)" style="margin-top:8px" autocomplete="new-password"><button class="btn ghost small" id="savePw" style="margin-top:8px">Ändern</button></div>
     <div class="card"><b>📦 Daten</b><div class="dim" style="margin:4px 0 10px">Export-Datei der alten Zite-App einlesen. Kann gefahrlos wiederholt werden – nichts wird doppelt angelegt oder gelöscht.</div>
       <label class="btn ghost small">Export-Datei importieren<input type="file" accept=".json,application/json" id="impFile" hidden></label>
@@ -979,6 +984,15 @@ async function settingsPanel() {
     <button class="btn ghost block" id="logout">Abmelden</button>
     <button class="btn ghost block" id="closeSet" style="margin-top:8px">Schließen</button>`, () => {
     $('#closeSet').onclick = closeModal;
+    renderWishes();
+    $('#wishSend').onclick = async () => {
+      const t = $('#wishText').value.trim(); if (!t) return toast('Schreib zuerst deinen Wunsch 🙂');
+      $('#wishSend').disabled = true;
+      const { error } = await sb.from('zp_wishes').insert({ text: t });
+      $('#wishSend').disabled = false;
+      if (error) return toast('Fehler: ' + error.message);
+      $('#wishText').value = ''; toast('Wunsch gesendet 💌'); renderWishes();
+    };
     $('#logout').onclick = async () => { await sb.auth.signOut(); S.me = null; closeModal(); render(); };
     $('#savePw').onclick = async () => { const p = $('#newPw').value; if (p.length < 8) return toast('Mindestens 8 Zeichen'); const { error } = await sb.auth.updateUser({ password: p }); toast(error ? error.message : 'Passwort geändert ✅'); if (!error) $('#newPw').value = ''; };
     $('#pushOn') && ($('#pushOn').onclick = async () => { await enablePush(); settingsPanel(); });
@@ -986,6 +1000,25 @@ async function settingsPanel() {
     $('#pushTest') && ($('#pushTest').onclick = testPush);
     $('#impFile').onchange = e => e.target.files[0] && importExport(e.target.files[0]);
     $('#fixExt').onclick = () => rescueExternal();
+  });
+}
+const WISH_ICON = { 'neu': '🆕', 'in Arbeit': '🛠️', 'erledigt': '✅' };
+async function renderWishes() {
+  const box = $('#wishList'); if (!box) return;
+  const { data } = await sb.from('zp_wishes').select('*').order('created_at', { ascending: false });
+  if (!data?.length) { box.innerHTML = '<div class="dim">Noch keine Wünsche.</div>'; return; }
+  box.innerHTML = data.map(w => `<div class="act" style="align-items:center">
+      <span class="em">${WISH_ICON[w.status] || '💡'}</span>
+      <div class="grow"><div style="font-size:15px;white-space:pre-wrap">${esc(w.text)}</div><div class="dim">${EMO[w.author] || ''} ${esc(w.author || '')} · ${ago(w.created_at)} · ${esc(w.status)}</div></div>
+      <button class="more" data-wish="${w.id}" data-st="${esc(w.status)}" aria-label="Status ändern">⋯</button></div>`).join('');
+  box.querySelectorAll('[data-wish]').forEach(b => b.onclick = async () => {
+    const id = b.dataset.wish;
+    const items = ['neu', 'in Arbeit', 'erledigt'].filter(x => x !== b.dataset.st).map(x => ({ label: `${WISH_ICON[x]} ${x}`, v: x }));
+    items.push({ label: '🗑️ Löschen', v: 'del', danger: true });
+    const v = await menu('Wunsch', items);
+    if (v === 'del') await sb.from('zp_wishes').delete().eq('id', id);
+    else if (v) await sb.from('zp_wishes').update({ status: v }).eq('id', id);
+    settingsPanel();
   });
 }
 async function saveStart(v) {
