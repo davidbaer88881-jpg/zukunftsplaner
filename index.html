@@ -1297,8 +1297,9 @@ async function rescueExternal() {
 
 
 /* ======================= Jahrestags-Show ======================= */
-function annivInfo(sd, now = new Date()) {
-  // nächster Jahrestag (gleicher Tag & Uhrzeit wie Start)
+function annivInfo(start, now = new Date()) {
+  // nächster Jahrestag: gleicher Tag wie der Start, Show um 00:00 Uhr
+  const sd = new Date(start); sd.setHours(0, 0, 0, 0);
   let n = now.getFullYear() - sd.getFullYear();
   let next = new Date(sd); next.setFullYear(sd.getFullYear() + n);
   if (next <= now) { n++; next = new Date(sd); next.setFullYear(sd.getFullYear() + n); }
