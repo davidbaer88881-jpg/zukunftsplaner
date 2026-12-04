@@ -404,6 +404,31 @@ main{padding-bottom:calc(120px + var(--safe-b))}
 .modal-bg{background:#05060dcc}
 .login .logo{width:96px;height:96px;border-radius:28px;box-shadow:0 0 0 8px #d4628a14,0 24px 60px -12px #d4628acc;animation:beat 2.4s infinite}
 .who button.on{background:linear-gradient(160deg,#e9809f2a,#7b6cf622)}
+
+/* ===== Jahrestags-Show ===== */
+.anniv{position:relative;text-align:center;padding:20px 14px 18px;margin:6px 0 16px;overflow:hidden}
+.anniv .lbl{font-size:12px;letter-spacing:2.5px;font-weight:700;color:#f3b4c9;text-transform:uppercase}
+.anniv h3{margin:4px 0 12px;font-size:22px;font-weight:800}
+.anniv .cd{display:flex;justify-content:center;gap:8px}
+.anniv .cd div{min-width:62px;padding:10px 4px;border-radius:16px;background:#0e1222aa;border:1px solid #ffffff14}
+.anniv .cd b{display:block;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;background:linear-gradient(160deg,#fff,#f3b4c9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.anniv .cd span{font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:700}
+.anniv:after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,#e9809f22,transparent 30%,#7b6cf622,transparent 60%);animation:spin 12s linear infinite;pointer-events:none;z-index:-1}
+.annivbtn{display:block;margin:4px auto 16px}
+#show{position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,#2a1636,#07080f 70%);animation:fade .5s}
+#show canvas{position:absolute;inset:0;width:100%;height:100%}
+#show .big{position:relative;font-size:min(46vw,260px);font-weight:800;line-height:1;background:linear-gradient(160deg,#fff,#ffc2d4 40%,#d4628a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px #d4628aaa)}
+#show .big.pop{animation:cdpop 1s cubic-bezier(.2,.9,.3,1)}
+@keyframes cdpop{0%{transform:scale(1.8);opacity:0;filter:blur(10px) drop-shadow(0 0 60px #d4628a)}30%{opacity:1;filter:blur(0) drop-shadow(0 0 40px #d4628aaa)}100%{transform:scale(.92);opacity:.85}}
+#show .sub{position:relative;margin-top:10px;font-size:18px;letter-spacing:3px;color:#f3b4c9;font-weight:700;text-transform:uppercase}
+#show .party{position:relative;padding:20px;animation:rise 1s .3s both}
+#show .party .yr{font-size:min(30vw,170px);font-weight:800;line-height:.9;background:linear-gradient(160deg,#fff,#ffd1df 35%,#e9809f 70%,#b9578f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 50px #d4628acc);animation:beat 1.6s 1.3s infinite}
+#show .party .t1{font-size:26px;font-weight:800;margin-top:6px}
+#show .party .t2{font-size:30px;margin:10px 0 4px}
+#show .party .t3{color:#d8c6d6;font-size:15px;max-width:320px;margin:8px auto 22px;line-height:1.5}
+#show .close{position:absolute;top:calc(var(--safe-t) + 14px);right:16px;z-index:3;width:44px;height:44px;border-radius:22px;background:#ffffff1a;color:#fff;font-size:20px}
+#show .flash{position:absolute;inset:0;background:#fff;animation:flash 1s forwards;pointer-events:none}
+@keyframes flash{from{opacity:.9}to{opacity:0}}
 </style>
 </head>
 <body>
@@ -680,6 +705,16 @@ function viewTimer(m) {
     const g = $('#tgrid'); if (!g) return clearInterval(timerInt);
     if (!g.children.length) g.innerHTML = vals.map(([v, l], i) => `<div class="tbox ${i < 3 ? 'pink' : ''}"><b>${v}</b><span>${l}</span></div>`).join('');
     else vals.forEach(([v], i) => { const b = g.children[i].firstElementChild; if (b.textContent !== String(v)) { b.textContent = v; b.classList.remove('tick'); void b.offsetWidth; b.classList.add('tick'); } });
+    const ab = $('#annivBox'), ai = annivInfo(sd, now);
+    if (ab) {
+      const today = ai.last && now - ai.last < 864e5;
+      if (today) { if (!ab.dataset.k) { ab.dataset.k = 'p'; ab.innerHTML = `<div class="card anniv"><div class="lbl">Heute ist euer Tag</div><h3>🎉 ${ai.years - 1}. Jahrestag!</h3><button class="btn" data-a="party">Feier starten 🎆</button></div>`; } }
+      else if (ai.ms <= 30 * 864e5) {
+        const t = Math.max(0, ai.ms), d = Math.floor(t / 864e5), h = Math.floor(t / 36e5) % 24, mi = Math.floor(t / 6e4) % 60, se = Math.floor(t / 1e3) % 60;
+        if (ab.dataset.k !== 'c') { ab.dataset.k = 'c'; ab.innerHTML = `<div class="card anniv"><div class="lbl">Countdown</div><h3>💍 ${ai.years}. Jahrestag</h3><div class="cd" id="acd"></div><div class="dim" style="margin-top:10px">${ai.next.getDate()}. ${MONL[ai.next.getMonth()]} · ${pad(ai.next.getHours())}:${pad(ai.next.getMinutes())} Uhr</div></div>`; }
+        $('#acd').innerHTML = [[d,'TAGE'],[h,'STD'],[mi,'MIN'],[se,'SEK']].map(([v,l]) => `<div><b>${pad(v)}</b><span>${l}</span></div>`).join('');
+      } else ab.innerHTML = '';
+    }
     const tot = $('#ttotal'); if (tot) tot.innerHTML = `GESAMT: <b>${Math.floor((now - sd) / 864e5).toLocaleString('de-DE')}</b><small>Tage</small>`;
     const days = Math.floor((now - sd) / 864e5);
     // nächster Monatstag
@@ -693,7 +728,7 @@ function viewTimer(m) {
   const floaty = [...Array(9)].map((_, i) => `<i style="left:${8 + i * 10.5}%;font-size:${10 + (i * 7) % 12}px;animation-delay:${(i * 1.3) % 9}s;animation-duration:${8 + (i % 4) * 1.5}s">♥</i>`).join('');
   m.innerHTML = `<div class="timer-hero"><div class="floaty">${floaty}</div><div class="heartbig"><div><svg viewBox="0 0 24 24"><path d="M12 21s-8.5-5.2-8.5-11.4A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 8.5 3.2C20.5 15.8 12 21 12 21z"/></svg></div></div>
     <div class="since">Zusammen seit dem</div><div class="sincedate">${sd.getDate()}. ${MONL[sd.getMonth()]} ${sd.getFullYear()}</div></div>
-    <div class="tgrid" id="tgrid"></div><div class="total" id="ttotal"></div><div class="stats" id="tstats"></div>`;
+    <div id="annivBox"></div><div class="tgrid" id="tgrid"></div><div class="total" id="ttotal"></div><div class="stats" id="tstats"></div>`;
   tick(); timerInt = setInterval(tick, 1000);
 }
 
@@ -1260,6 +1295,107 @@ async function rescueExternal() {
   await loadTable('zp_photos'); renderMain();
 }
 
+
+/* ======================= Jahrestags-Show ======================= */
+function annivInfo(sd, now = new Date()) {
+  // nächster Jahrestag (gleicher Tag & Uhrzeit wie Start)
+  let n = now.getFullYear() - sd.getFullYear();
+  let next = new Date(sd); next.setFullYear(sd.getFullYear() + n);
+  if (next <= now) { n++; next = new Date(sd); next.setFullYear(sd.getFullYear() + n); }
+  const last = new Date(sd); last.setFullYear(sd.getFullYear() + n - 1);
+  return { years: n, next, last: n - 1 >= 1 ? last : null, ms: next - now };
+}
+let showTimer = null, showMode = null, fx = null;
+function closeShow() { clearInterval(showTimer); showTimer = null; showMode = null; if (fx) { fx.stop(); fx = null; } $('#show')?.remove(); }
+function showCountdown(target, years) {
+  if (showMode) return; showMode = 'cd';
+  const el = document.createElement('div'); el.id = 'show';
+  el.innerHTML = `<canvas id="fxc"></canvas><button class="close" aria-label="Schließen">✕</button><div><div class="sub">${years}. Jahrestag in</div><div class="big" id="cdBig"></div><div class="sub">🐻 💗 🐋</div></div>`;
+  document.body.appendChild(el); el.querySelector('.close').onclick = closeShow;
+  fx = startFx($('#fxc'), 'stars');
+  let lastN = null;
+  const tick = () => {
+    const left = Math.ceil((target - Date.now()) / 1000);
+    if (left <= 0) { clearInterval(showTimer); showMode = null; el.remove(); if (fx) fx.stop(); fx = null; return showParty(years, true); }
+    if (left !== lastN) { lastN = left; const b = $('#cdBig'); b.textContent = left; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); try { navigator.vibrate?.(left <= 3 ? 120 : 30); } catch {} }
+  };
+  tick(); showTimer = setInterval(tick, 100);
+}
+function showParty(years, live = false) {
+  if (showMode === 'party') return; closeShow(); showMode = 'party';
+  const sd = new Date(S.settings.start), days = Math.floor((Date.now() - sd) / 864e5);
+  const el = document.createElement('div'); el.id = 'show';
+  el.innerHTML = `<canvas id="fxc"></canvas>${live ? '<div class="flash"></div>' : ''}<button class="close" aria-label="Schließen">✕</button>
+    <div class="party"><div class="sub">Happy Anniversary</div><div class="yr">${years}</div><div class="t1">${years === 1 ? 'Jahr' : 'Jahre'} David & Feli</div>
+    <div class="t2">🐻 💗 🐋</div><div class="t3">${days.toLocaleString('de-DE')} Tage, ${Math.floor((Date.now() - sd) / 36e5).toLocaleString('de-DE')} Stunden – und das ist erst der Anfang. Auf alles, was ihr euch hier erträumt! 🥂</div>
+    <button class="btn" id="againFx">Nochmal Feuerwerk 🎆</button></div>`;
+  document.body.appendChild(el);
+  el.querySelector('.close').onclick = closeShow;
+  fx = startFx($('#fxc'), 'party');
+  $('#againFx').onclick = () => fx?.burst(8);
+  try { navigator.vibrate?.([200, 100, 200, 100, 400]); } catch {}
+}
+function startFx(cv, mode) {
+  const ctx = cv.getContext('2d'); let W, H, run = true; const dpr = Math.min(2, devicePixelRatio || 1);
+  const resize = () => { W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; }; resize(); addEventListener('resize', resize);
+  const parts = [], rockets = [], COLS = ['#ff9cbf', '#ffd1df', '#e9809f', '#b49bff', '#ffe08a', '#ffffff', '#7fd4ff'];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function explode(x, y) {
+    const col = COLS[Math.floor(Math.random() * COLS.length)], n = 90, heart = Math.random() < .35;
+    for (let i = 0; i < n; i++) {
+      let vx, vy; const a = i / n * Math.PI * 2;
+      if (heart) { const t = a; vx = 16 * Math.sin(t) ** 3 / 16; vy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16; const sp = rnd(5.5, 6.5) * dpr; vx *= sp; vy *= sp; }
+      else { const sp = rnd(1, 7) * dpr; vx = Math.cos(a) * sp; vy = Math.sin(a) * sp; }
+      parts.push({ x, y, vx, vy, life: rnd(60, 100), age: 0, col, r: rnd(1.5, 3) * dpr, kind: 'spark' });
+    }
+  }
+  function launch() { rockets.push({ x: rnd(.15, .85) * W, y: H, vx: rnd(-1, 1) * dpr, vy: -rnd(13, 17) * dpr, ty: rnd(.15, .45) * H }); }
+  function heartsRain(k) { for (let i = 0; i < k; i++) parts.push({ x: rnd(0, W), y: rnd(-H * .3, -10), vx: rnd(-.6, .6) * dpr, vy: rnd(1.5, 3.5) * dpr, life: 400, age: 0, col: COLS[i % 4], r: rnd(8, 16) * dpr, kind: 'heart', rot: rnd(0, 6), vr: rnd(-.05, .05) }); }
+  function star(k) { for (let i = 0; i < k; i++) parts.push({ x: rnd(0, W), y: rnd(0, H), vx: 0, vy: -rnd(.1, .4) * dpr, life: rnd(120, 260), age: 0, col: '#ffd1df', r: rnd(.6, 1.8) * dpr, kind: 'star' }); }
+  function drawHeart(p) { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); const s = p.r / 16; ctx.beginPath();
+    for (let t = 0; t <= Math.PI * 2; t += .2) { const x = 16 * Math.sin(t) ** 3 * s, y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * s; t ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.fill(); ctx.restore(); }
+  let frame = 0;
+  function loop() {
+    if (!run) return; frame++;
+    ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = mode === 'party' ? 'rgba(7,8,15,.22)' : 'rgba(7,8,15,.3)'; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    if (mode === 'party') { if (frame % 28 === 0) launch(); if (frame % 9 === 0) heartsRain(2); } else if (frame % 6 === 0) star(3);
+    for (let i = rockets.length - 1; i >= 0; i--) { const r = rockets[i]; r.x += r.vx; r.y += r.vy; r.vy += .18 * dpr;
+      ctx.fillStyle = '#ffe9f0'; ctx.beginPath(); ctx.arc(r.x, r.y, 2.4 * dpr, 0, 7); ctx.fill();
+      parts.push({ x: r.x, y: r.y, vx: rnd(-.3, .3), vy: rnd(0, 1), life: 22, age: 0, col: '#ffb3cb', r: 1.4 * dpr, kind: 'spark' });
+      if (r.y <= r.ty || r.vy >= 0) { explode(r.x, r.y); rockets.splice(i, 1); } }
+    for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.age++;
+      if (p.age > p.life || p.y > H + 40) { parts.splice(i, 1); continue; }
+      const a = 1 - p.age / p.life;
+      if (p.kind === 'spark') { p.vx *= .985; p.vy = p.vy * .985 + .06 * dpr; }
+      if (p.kind === 'heart') { p.rot += p.vr; p.vx += Math.sin((p.age + i) / 30) * .02; }
+      p.x += p.vx; p.y += p.vy;
+      ctx.globalAlpha = p.kind === 'heart' ? .85 : p.kind === 'star' ? Math.sin(a * Math.PI) : a; ctx.fillStyle = p.col;
+      if (p.kind === 'heart') { ctx.globalCompositeOperation = 'source-over'; drawHeart(p); ctx.globalCompositeOperation = 'lighter'; }
+      else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); } }
+    ctx.globalAlpha = 1; requestAnimationFrame(loop);
+  }
+  if (mode === 'party') { for (let i = 0; i < 4; i++) setTimeout(launch, i * 250); heartsRain(25); }
+  loop();
+  return { stop() { run = false; removeEventListener('resize', resize); }, burst(k) { for (let i = 0; i < k; i++) setTimeout(launch, i * 180); heartsRain(20); } };
+}
+// Show automatisch auslösen: letzte 60 s → großer Countdown; am Jahrestag → Party (einmal pro Gerät & Tag)
+function checkShow() {
+  if (!S.me || !S.settings.start || showMode) return;
+  const sd = new Date(S.settings.start), now = new Date(), a = annivInfo(sd, now);
+  if (a.ms > 0 && a.ms <= 60000) return showCountdown(a.next, a.years);
+  if (a.last && now - a.last < 864e5) {
+    const key = 'zp-party-' + a.last.toISOString().slice(0, 10);
+    if (!localStorage.getItem(key)) { localStorage.setItem(key, '1'); showParty(a.years - 1); }
+  }
+}
+setInterval(checkShow, 1000);
+// Vorschau zum Testen: …/#timer?show=countdown oder ?show=party
+(() => { const q = new URLSearchParams(location.search).get('show');
+  if (q === 'countdown') setTimeout(() => showCountdown(new Date(Date.now() + 11000), 1), 1500);
+  if (q === 'party') setTimeout(() => showParty(1, true), 1500); })();
+
 /* ======================= Aktionen ======================= */
 function goTab(id) {
   S.tab = id; history.replaceState(null, '', '#' + id); S.openPicker = null;
@@ -1274,6 +1410,7 @@ document.addEventListener('click', async ev => {
     case 'who': loginWho = el.dataset.n; renderLogin(); break;
     case 'tab': goTab(el.dataset.id); break;
     case 'bell': bellPanel(); break;
+    case 'party': { const ai = annivInfo(new Date(S.settings.start)); showParty(ai.years - 1); break; }
     case 'settings': settingsPanel(); break;
     case 'saveStart': { const v = $('#startIn').value; if (v) await saveStart(v); break; }
     // Planer

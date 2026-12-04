@@ -95,6 +95,11 @@ Deno.serve(async (req) => {
     return Response.json({ sent });
   }
 
+  if (body.type === "custom" && body.title) {
+    const sent = await sendTo((q) => q, { title: body.title, body: body.body ?? "", url: body.url ?? "./#timer", tag: body.tag ?? "zp-custom" });
+    return Response.json({ sent });
+  }
+
   if (body.type === "reminders") {
     const { data: events } = await sb.from("zp_events").select("*");
     const today = berlinDate(0), tomorrow = berlinDate(1);
